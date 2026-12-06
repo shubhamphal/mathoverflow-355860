@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Mathoverflow355860.birkhoffSpectrum_universal_bounds",
+    "Mathoverflow355860.twoPoint_spectrum_iff_pointwise_dichotomy",
+    "Mathoverflow355860.rapidAngle_irrational_and_injective",
+    "Mathoverflow355860.twoPoint_spectrum_harmonicCantor",
+    "Mathoverflow355860.fullInterval_spectrum_intervalCantor",
+    "Mathoverflow355860.gapped_intermediate_spectrum_countingCantor",
+    "Mathoverflow355860.simultaneous_extremal_spectra_near_full_measure",
+    "Mathoverflow355860.mathoverflow_355860"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

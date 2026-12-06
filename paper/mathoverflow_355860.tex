@@ -1,0 +1,932 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[textwidth=6.1in,textheight=8.6in,centering]{geometry}
+\usepackage{booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+
+\raggedbottom
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\leandecl}[1]{\texttt{#1}}
+
+\title[Extremal and Gapped Birkhoff Spectra of Fat Cantor Sets]{Extremal and Gapped Birkhoff Spectra of Fat Cantor Sets\\for Irrational Rotations}
+
+\author{Shubham Milind Phal}
+\author{Gemini (Google DeepMind)}
+
+\subjclass[2020]{Primary 37A05, 37B20; Secondary 11K50, 28A05}
+\keywords{Birkhoff spectrum, irrational circle rotation, fat Cantor set, continued fractions, convergent scale holes, pointwise ergodic convergence, three-gap geometry, uniquely ergodic dynamics}
+
+\begin{document}
+
+\begin{abstract}
+Let $R_\alpha : x \mapsto x + \alpha \pmod{1}$ be an irrational rotation of the additive unit circle $\mathbb{T} = \mathbb{R}/\mathbb{Z}$ equipped with normalized Haar--Lebesgue measure $\mu$, and for a subset $C \subseteq \mathbb{T}$ define its Birkhoff spectrum $\mathcal{B}_\alpha(C)$ as the set of all limits $\lim_{j \to \infty} (t_j + 1)^{-1} \sum_{i=0}^{t_j} \mathbf{1}_C(x + i \alpha)$ taken over all starting points $x \in \mathbb{T}$ and strictly increasing observation-time sequences $(t_j)_{j \ge 0}$ in $\mathbb{N}$. For every fat Cantor set $C \subseteq \mathbb{T}$ (a subset homeomorphic to $\{0, 1\}^{\mathbb{N}}$ with $\mu(C) > 0$), one has $0 \in \mathcal{B}_\alpha(C) \subseteq [0, \mu(C)]$. On March 27, 2020, Dominik Kwietniak asked whether there exist an irrational rotation and a fat Cantor set $C$ achieving the minimal two-point endpoint spectrum $\mathcal{B}_\alpha(C) = \{0, \mu(C)\}$, and whether there exist an irrational rotation and a fat Cantor set $C$ achieving the full interval $\mathcal{B}_\alpha(C) = [0, \mu(C)]$. While Gabriel Fuhrmann subsequently established via symbolic almost one-to-one extensions that every irrational rotation admits fat Cantor sets realizing $[0, \mu(C)]$ and fat Cantor sets with an isolated zero in their spectrum, the realizability of the two-point endpoint spectrum $\{0, \mu(C)\}$ remained open. We answer both questions in the affirmative within a single elementary family of convergent-scale hole sets $H_k \subseteq \mathbb{T}$ attached to any sequence of partial quotients $(a_n)_{n \ge 0}$ satisfying $a_n \ge 16^{n+1}$, which injects onto a continuum of irrational angles $\alpha_a \in (0, 1/16)$. Taking the measure support core of the sublevel set where the harmonic hole sum $\sum_{k \ge k_0} k^{-1} \mathbf{1}_{H_k}(z)$ does not exceed the irrational threshold $\sqrt{2}$ yields a fat Cantor set $C$ of measure $1 - (6 \cdot 4^{k_0})^{-1} < \mu(C) < 1$ with $\mathcal{B}_{\alpha_a}(C) = \{0, \mu(C)\}$, whose full-sequence Birkhoff averages converge to $0$ on a dense null set and to $\mu(C)$ on a set of measure $1$. In the same scale family, the zero threshold produces a fat Cantor set $D$ of measure $1 - (6 \cdot 4^{k_0 - 1})^{-1} < \mu(D) < 1$ with $\mathcal{B}_{\alpha_a}(D) = [0, \mu(D)]$, while every finite hole-count threshold $r \ge 3$ produces a fat Cantor set $C_r$ satisfying $\{0\} \cup [\mu(C_{r-1}), \mu(C_r)] \subseteq \mathcal{B}_{\alpha_a}(C_r) \subseteq \{0\} \cup [\mu(C_{r-3}), \mu(C_r)]$ with $5/6 < \mu(C_{r-3}) < \mu(C_{r-1}) < \mu(C_r) < 1$, interpolating strictly between the two extremal regimes.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+\subsection{Background, origin of the problem, and relation to prior work}
+
+Let $\mathbb{T} = \mathbb{R}/\mathbb{Z}$ denote the additive unit circle endowed with its translation-invariant probability Haar--Lebesgue measure $\mu$ and quotient metric $d_{\mathbb{T}}(\pi(u), \pi(v)) = \inf_{m \in \mathbb{Z}} |u - v - m|$, where $\pi : \mathbb{R} \to \mathbb{T}$ is the canonical projection. Fix a real number $\alpha \in \mathbb{R}$ and write $R_\alpha(z) = z + \pi(\alpha)$ for the corresponding circle rotation. For a subset $C \subseteq \mathbb{T}$, a step count $n \ge 1$, and a point $x \in \mathbb{T}$, the $n$-step Birkhoff average of the indicator function $\mathbf{1}_C$ along the forward $R_\alpha$-orbit of $x$ is
+\begin{equation}
+A_n(\alpha, C; x) = \frac{1}{n} \sum_{i=0}^{n-1} \mathbf{1}_C(x + i \pi(\alpha)), \tag{1}
+\end{equation}
+
+with the convention $A_0(\alpha, C; x) = 0$. The Birkhoff spectrum (or set of asymptotic visiting frequencies) of $C$ under $R_\alpha$ is the set
+\begin{equation}
+\mathcal{B}_\alpha(C) = \left\{y \in \mathbb{R} : \exists x \in \mathbb{T}, \, \exists (t_j)_{j \ge 0} \text{ strictly increasing in } \mathbb{N}, \, \lim_{j \to \infty} A_{t_j + 1}(\alpha, C; x) = y\right\}. \tag{2}
+\end{equation}
+
+When $\alpha$ is irrational, $R_\alpha$ is minimal and uniquely ergodic. By Weyl's equidistribution theorem \cite{r11}, any Jordan-measurable set $C \subseteq \mathbb{T}$ (that is, any set with $\mu(\partial C) = 0$) satisfies $\lim_{n \to \infty} A_n(\alpha, C; x) = \mu(C)$ uniformly in $x \in \mathbb{T}$, so $\mathcal{B}_\alpha(C) = \{\mu(C)\}$ collapses to a singleton. At the level of full measure, Birkhoff's pointwise ergodic theorem \cite{r2} ensures for every measurable $C \subseteq \mathbb{T}$ that $\lim_{n \to \infty} A_n(\alpha, C; x) = \mu(C)$ for $\mu$-almost every $x \in \mathbb{T}$, hence $\mu(C) \in \mathcal{B}_\alpha(C)$.
+
+The situation changes fundamentally when $\mu(\partial C) > 0$. The prototypical examples are fat Cantor sets on $\mathbb{T}$, namely subsets $C \subseteq \mathbb{T}$ that are homeomorphic to the Cantor space $\{0, 1\}^{\mathbb{N}}$ and satisfy $\mu(C) > 0$. Because such a set $C$ is compact and has empty interior in $\mathbb{T}$, its boundary coincides with $C$ and has positive measure $\mu(C)$, so the indicator $\mathbf{1}_C$ is discontinuous at every point of a positive-measure set and Riemann-sum equidistribution fails. On the one hand, upper semicontinuity of $\mathbf{1}_C$ confines every subsequential limit of Birkhoff averages to $[0, \mu(C)]$; on the other hand, since $\bigcup_{i=0}^{\infty} R_\alpha^{-i}(C)$ is a meager $F_\sigma$ subset of the complete metric space $\mathbb{T}$, the Baire category theorem produces a residual set of points whose forward orbits avoid $C$ altogether, forcing $0 \in \mathcal{B}_\alpha(C)$. Combined with $\mu(C) \in \mathcal{B}_\alpha(C)$, every fat Cantor set under every irrational rotation satisfies the sandwich
+\begin{equation}
+\{0, \mu(C)\} \subseteq \mathcal{B}_\alpha(C) \subseteq [0, \mu(C)]. \tag{3}
+\end{equation}
+
+Phenomena of this type arise naturally throughout low-complexity topological dynamics, notably in Oxtoby's analysis of non-uniquely ergodic Toeplitz-type extensions \cite{r9}, in the window dynamics of irregular cut-and-project model sets studied by Baake, J\"ager, and Lenz \cite{r1} and by Fuhrmann, Glasner, J\"ager, and Oertel \cite{r4}, and in the dynamics of $\mathcal{B}$-free integers viewed through compact windows with positive-measure boundary in the sense of Kasjan, Keller, and Lema\'nczyk \cite{r5}. Passing to the symbolic extension generated by the coding of a compact nowhere-dense positive-measure window $C \subseteq \mathbb{T}$ along $R_\alpha$ produces a non-uniquely ergodic almost one-to-one extension of $R_\alpha$ whose ergodic averages of the cylinder indicator record precisely the frequencies in $\mathcal{B}_\alpha(C)$.
+
+On March 27, 2020, Dominik Kwietniak \cite{r7} introduced $\mathcal{B}_\alpha(C)$ in this setting, noted the inclusion (3), asked which subsets of $[0, \mu(C)]$ can arise as $\mathcal{B}_\alpha(C)$ as $C$ varies over fat Cantor sets on $\mathbb{T}$, and singled out the two extremal existence problems of whether there is an irrational rotation and a fat Cantor set $C$ with $\mathcal{B}_\alpha(C) = \{0, \mu(C)\}$ and whether there is an irrational rotation and a fat Cantor set $C$ with $\mathcal{B}_\alpha(C) = [0, \mu(C)]$.
+
+Substantial progress on the realization of Birkhoff spectra for symbolic almost one-to-one extensions and, as an application, for fat Cantor sets under irrational rotations was achieved by Gabriel Fuhrmann \cite{r3}. Using Bratteli--Vershik representations and Toeplitz-type almost one-to-one extensions of minimal Cantor systems, Fuhrmann proved (Corollary C, preprint p.~3 and Section~6, preprint pp.~30--31 of \cite{r3}) that for every irrational rotation $R_\alpha$ there exist uncountably many pairwise non-isomorphic fat Cantor sets $C \subseteq \mathbb{T}$ with full-interval spectrum $\mathcal{B}_\alpha(C) = [0, \mu(C)]$, as well as fat Cantor sets whose spectrum is neither a closed interval nor discrete because $0$ is isolated in $\mathcal{B}_\alpha(C)$ while a positive-length subinterval is also present (see also Remark~6.2, preprint p.~31 of \cite{r3}). At the same time, Fuhrmann explicitly recorded in Section~1.1 (preprint p.~3 of \cite{r3}) that whether one can realize the minimal two-point endpoint spectrum $\mathcal{B}_\alpha(C) = \{0, \mu(C)\}$ for a fat Cantor set under an irrational rotation remained open. Indeed, as Proposition~1.1(b) below makes precise, because single-step increments of Birkhoff averages satisfy $|A_{n+1} - A_n| \le 1/(n+1) \to 0$, eliminating every strictly intermediate subsequential limit $y \in (0, \mu(C))$ is equivalent to a rigid global pointwise dichotomy: at every single point $x \in \mathbb{T}$ without exception, the full sequence $A_n(\alpha, C; x)$ must converge either to $0$ or to $\mu(C)$. No orbit is permitted to oscillate between long stretches inside $C$ and long stretches inside $\mathbb{T} \setminus C$.
+
+\subsection{Summary of contributions and main theorems}
+
+In this paper we resolve the open two-point endpoint problem in the affirmative across a continuum of rapidly approximated irrational rotations, and we simultaneously construct, inside the very same convergent-scale window architecture, independent fat Cantor sets achieving the full interval $[0, \mu(D)]$ and a countable family of fat Cantor sets $C_r$ ($r \ge 3$) achieving gapped non-interval, non-two-point spectra. Consequently we give a unified, elementary, and completely self-contained affirmative answer to both of Kwietniak's extremal questions \cite{r7} and to the open two-point problem highlighted in \cite{r3}, working directly with continued-fraction convergents \cite{r8} and three-gap circle geometry \cite{r10} without passing through Bratteli--Vershik models or abstract ergodic theorems. We emphasize the division of novelty relative to \cite{r3}: the existence of fat Cantor sets with full-interval spectrum $[0, \mu(D)]$ and with zero-gapped intermediate spectra was already proved by Fuhrmann \cite{r3} for all irrational rotations, whereas the realization of the pure two-point spectrum $\{0, \mu(C)\}$ (Theorems~1.3, 1.6, and the first clause of Corollary~1.7) is new; our proofs of Theorems~1.4 and 1.5 give an elementary direct construction of $[0, \mu(D)]$ and of a sharp finite-count gapped hierarchy within the same one-parameter family of scale holes, allowing $\{0, \mu(C_1)\}$ and $[0, \mu(C_2)]$ to be realized simultaneously under a single rotation at measures arbitrarily close to $1$. Whether the two-point spectrum $\{0, \mu(C)\}$ can be realized for every irrational rotation---in particular for Diophantine angles of bounded partial quotients---remains an interesting open problem (see Remark~6.1).
+
+We first record the universal spectral bounds and the pointwise convergence equivalence for the two-point spectrum, valid for arbitrary irrational angles.
+
+\begin{proposition}[Universal bounds and pointwise dichotomy]
+Let $C \subseteq \mathbb{T}$ be a fat Cantor set.
+
+(a) For every irrational $\alpha \in \mathbb{R}$, one has $0 < \mu(C) \le 1$, $0 \in \mathcal{B}_\alpha(C)$, and $\mathcal{B}_\alpha(C) \subseteq [0, \mu(C)]$.
+
+(b) For every $\alpha \in \mathbb{R}$, the equality $\mathcal{B}_\alpha(C) = \{0, \mu(C)\}$ holds if and only if $\mu(C) \in \mathcal{B}_\alpha(C)$ and every point $x \in \mathbb{T}$ satisfies either $\lim_{n \to \infty} A_{n+1}(\alpha, C; x) = 0$ or $\lim_{n \to \infty} A_{n+1}(\alpha, C; x) = \mu(C)$.
+\end{proposition}
+
+To describe our explicit scale architecture, call a sequence $a : \mathbb{N} \to \mathbb{N}$ a \emph{rapid partial-quotient sequence} if
+\begin{equation}
+a_n \ge 16^{n+1} \qquad \text{for all } n \ge 0. \tag{4}
+\end{equation}
+
+Here $a_n$ indexes the $(n+1)$-st partial quotient of the regular continued-fraction expansion $[0; a_0, a_1, a_2, \ldots]$. Define the convergent numerators $p_n = p_n(a)$ and denominators $q_n = q_n(a)$ by $p_0 = 0$, $p_1 = 1$, $q_0 = 1$, $q_1 = a_0$, and for all $n \ge 0$,
+\begin{equation}
+p_{n+2} = a_{n+1} p_{n+1} + p_n, \qquad q_{n+2} = a_{n+1} q_{n+1} + q_n. \tag{5}
+\end{equation}
+
+Let $\alpha_a = \lim_{n \to \infty} p_n / q_n \in \mathbb{R}$ and define the unsigned convergent errors
+\begin{equation}
+\beta_n = (-1)^n (q_n \alpha_a - p_n) \qquad (n \ge 0), \tag{6}
+\end{equation}
+
+together with the boundary convention $\beta_{-1} = 1$ (and note $\beta_0 = \alpha_a$).
+
+\begin{proposition}[Continuum of rapid irrational angles]
+For every rapid partial-quotient sequence $a$, the limit $\alpha_a$ exists, is irrational, and belongs to $(0, 1/16)$, and for every $n \ge 0$ one has $\beta_n > 0$ and the conservation identity
+\begin{equation}
+q_{n+1} \beta_n + q_n \beta_{n+1} = 1. \tag{7}
+\end{equation}
+
+Moreover, the map $a \mapsto \alpha_a$ is injective on the set of rapid partial-quotient sequences, which therefore parameterizes a continuum of distinct irrational angles.
+\end{proposition}
+
+For each scale $k \ge 1$, set
+\begin{equation}
+\ell_k = \beta_{k+1} + (4^{k+1} + 1) \beta_k, \qquad h_k = \beta_{k-1} - \beta_k, \tag{8}
+\end{equation}
+
+and define the signed compact base interval $B_k \subset \mathbb{R}$, the compact level-$k$ thick set $F_k \subset \mathbb{T}$, and the open level-$k$ scale hole $H_k \subset \mathbb{T}$ by
+\begin{equation}
+B_k = \begin{cases} [\ell_k, h_k] & \text{if } k \text{ is odd,} \\ [-h_k, -\ell_k] & \text{if } k \text{ is even,} \end{cases} \qquad F_k = \bigcup_{r=0}^{q_k - 1} \pi(B_k + r \alpha_a), \qquad H_k = \mathbb{T} \setminus F_k. \tag{9}
+\end{equation}
+
+Because $\beta_{k-1} = a_k \beta_k + \beta_{k+1}$ and $a_k \ge 16^{k+1} > 4^{k+1} + 4$, the interval $B_k$ is non-degenerate of length $h_k - \ell_k = (a_k - 4^{k+1} - 2) \beta_k > 0$, the $q_k$ projected arcs $\pi(B_k + r \alpha_a)$ are pairwise disjoint on $\mathbb{T}$, and the complementary open hole $H_k$ has small but non-negligible measure $\mu(H_k) < (4^{k+1} + 4)/a_k < 1/(2 \cdot 4^k)$, while retaining a dynamical run length of order $4^{k+1} q_k \gg q_k$ steps.
+
+To pass cleanly from compact positive-measure nowhere-dense sets to genuine topological copies of $\{0, 1\}^{\mathbb{N}}$ without altering Haar measure, define the \emph{measure support core} of any subset $S \subseteq \mathbb{T}$ by
+\begin{equation}
+\mathrm{core}(S) = \left\{z \in \mathbb{T} : \forall \varepsilon > 0, \, \mu(S \cap B_{\mathbb{T}}(z, \varepsilon)) > 0\right\}, \tag{10}
+\end{equation}
+
+where $B_{\mathbb{T}}(z, \varepsilon)$ is the open metric ball of radius $\varepsilon$ around $z$. Whenever $S$ is compact with empty interior and $\mu(S) > 0$, the set $\mathrm{core}(S) \subseteq S$ is compact, non-empty, perfect, and nowhere dense with $\mu(\mathrm{core}(S)) = \mu(S)$, hence a fat Cantor set by the one-dimensional characterization of Cantor space \cite{r6}.
+
+Given a rapid partial-quotient sequence $a$, a starting scale $k_0 \ge 1$, and a count threshold $r \in \mathbb{N}$, define three compact subsets of $\mathbb{T}$ from the identical sequence of holes $(H_k)_{k \ge 1}$:
+\begin{equation}
+\begin{aligned}
+C^{\mathrm{harm}}(a, k_0) &= \mathrm{core}\left(\left\{z \in \mathbb{T} : \forall N \in \mathbb{N}, \, \sum_{k \in [k_0, N]} \frac{1}{k} \mathbf{1}_{H_k}(z) \le \sqrt{2}\right\}\right), \\
+C^{\mathrm{int}}(a, k_0) &= \mathrm{core}\left(\left\{z \in \mathbb{T} : \forall k \ge k_0, \, z \in F_k\right\}\right), \\
+C^{\mathrm{cnt}}(a, r) &= \mathrm{core}\left(\left\{z \in \mathbb{T} : \forall N \in \mathbb{N}, \, \sum_{k=1}^{N} \mathbf{1}_{H_k}(z) \le r\right\}\right).
+\end{aligned} \tag{11}
+\end{equation}
+
+Our three structural theorems determine the Birkhoff spectra of these three families under $R_{\alpha_a}$.
+
+\begin{theorem}[Two-point Birkhoff spectrum via harmonic weights and irrational threshold]
+For every rapid partial-quotient sequence $a$ and every integer $k_0 \ge 1$, the set $C = C^{\mathrm{harm}}(a, k_0)$ satisfies:
+
+(a) $C$ is a fat Cantor set on $\mathbb{T}$ with $1 - 1/(6 \cdot 4^{k_0}) < \mu(C) < 1$ (in particular $\mu(C) > 23/24$ when $k_0 = 1$).
+
+(b) The Birkhoff spectrum of $C$ under $R_{\alpha_a}$ is the exact two-point endpoint set $\mathcal{B}_{\alpha_a}(C) = \{0, \mu(C)\}$.
+
+(c) Every $x \in \mathbb{T}$ satisfies either $\lim_{n \to \infty} A_{n+1}(\alpha_a, C; x) = 0$ or $\lim_{n \to \infty} A_{n+1}(\alpha_a, C; x) = \mu(C)$; specifically, if $\sum_{k=k_0}^{\infty} k^{-1} \mathbf{1}_{H_k}(x) = \infty$ then $A_{n+1}(\alpha_a, C; x) = 0$ for all $n \ge 0$, whereas if $\sum_{k=k_0}^{\infty} k^{-1} \mathbf{1}_{H_k}(x) < \infty$ then $\lim_{n \to \infty} A_{n+1}(\alpha_a, C; x) = \mu(C)$.
+
+(d) The zero-frequency basin $\{x \in \mathbb{T} : \lim_{n \to \infty} A_{n+1}(\alpha_a, C; x) = 0\}$ is dense in $\mathbb{T}$ and has Haar measure $0$, while the full-frequency basin $\{x \in \mathbb{T} : \lim_{n \to \infty} A_{n+1}(\alpha_a, C; x) = \mu(C)\}$ has Haar measure $1$.
+\end{theorem}
+
+\begin{theorem}[Full-interval Birkhoff spectrum at zero threshold]
+For every rapid partial-quotient sequence $a$ and every integer $k_0 \ge 1$, the set $D = C^{\mathrm{int}}(a, k_0)$ is a fat Cantor set on $\mathbb{T}$ with $1 - 1/(6 \cdot 4^{k_0 - 1}) < \mu(D) < 1$ (in particular $\mu(D) > 5/6$ when $k_0 = 1$) whose Birkhoff spectrum under $R_{\alpha_a}$ is the entire closed interval $\mathcal{B}_{\alpha_a}(D) = [0, \mu(D)]$.
+\end{theorem}
+
+\begin{theorem}[Gapped intermediate Birkhoff spectrum hierarchy at finite count thresholds]
+For every rapid partial-quotient sequence $a$ and every integer $r \ge 3$, let $C_s = C^{\mathrm{cnt}}(a, s)$ for $s \in \mathbb{N}$. Then $C_r$ is a fat Cantor set on $\mathbb{T}$, its companion levels satisfy
+\begin{equation}
+\frac{5}{6} < \mu(C_{r-3}) < \mu(C_{r-1}) < \mu(C_r) < 1, \tag{12}
+\end{equation}
+
+and the Birkhoff spectrum of $C_r$ under $R_{\alpha_a}$ obeys the two-sided inclusion
+\begin{equation}
+\{0\} \cup [\mu(C_{r-1}), \mu(C_r)] \subseteq \mathcal{B}_{\alpha_a}(C_r) \subseteq \{0\} \cup [\mu(C_{r-3}), \mu(C_r)]. \tag{13}
+\end{equation}
+
+In particular, $0$ is isolated in $\mathcal{B}_{\alpha_a}(C_r)$ (separated from all positive spectral values by a gap exceeding $5/6$), $\mathcal{B}_{\alpha_a}(C_r)$ contains a non-degenerate closed interval $[\mu(C_{r-1}), \mu(C_r)]$, and therefore $\mathcal{B}_{\alpha_a}(C_r) \neq \{0, \mu(C_r)\}$ and $\mathcal{B}_{\alpha_a}(C_r) \neq [0, \mu(C_r)]$.
+\end{theorem}
+
+Specializing Theorems~1.3 and 1.4 to the canonical sequence $a_n = 16^{n+1}$ and varying $k_0$ yields both extremal spectra simultaneously under a single rotation at measures arbitrarily close to $1$, as well as the direct resolution of Kwietniak's two questions \cite{r7}.
+
+\begin{theorem}[Simultaneous near-full-measure extremal spectra]
+There exists an irrational angle $\alpha \in \mathbb{R}$ (namely $\alpha_a$ for $a_n = 16^{n+1}$) such that for every $\varepsilon > 0$ there exist fat Cantor sets $C_1, C_2 \subseteq \mathbb{T}$ with $\mu(C_1) > 1 - \varepsilon$, $\mu(C_2) > 1 - \varepsilon$, $\mathcal{B}_\alpha(C_1) = \{0, \mu(C_1)\}$, and $\mathcal{B}_\alpha(C_2) = [0, \mu(C_2)]$.
+\end{theorem}
+
+\begin{corollary}[Resolution of both questions of Kwietniak]
+There exist an irrational $\alpha \in \mathbb{R}$ and a fat Cantor set $C \subseteq \mathbb{T}$ such that $\mathcal{B}_\alpha(C) = \{0, \mu(C)\}$, and there exist an irrational $\alpha \in \mathbb{R}$ and a fat Cantor set $C \subseteq \mathbb{T}$ such that $\mathcal{B}_\alpha(C) = [0, \mu(C)]$.
+\end{corollary}
+
+\subsection{Mechanism of the harmonic threshold and architectural overview}
+
+It is instructive to trace why replacing the unweighted indicator $\mathbf{1}_{H_k}$ in (11) by the harmonic weight $1/k$ paired with an irrational threshold $\tau = \sqrt{2}$ eliminates every intermediate frequency, whereas both the zero threshold and every finite integer count threshold permit non-trivial continuous intervals of frequencies.
+
+1. \emph{Phase transition across threshold regimes.} Suppose an orbit $x, x + \pi(\alpha_a), \ldots, x + (M - 1) \pi(\alpha_a)$ is observed over a window of length $M$ bracketed between consecutive dynamical scales, $4^{k+1} q_k \le M < 4^{k+2} q_{k+1}$. The base interval $B_m$ leaves out a contiguous corridor of width approximately $(4^{m+1} + 2) \beta_m$ inside the scale-$(m-1)$ gap of length $\beta_{m-1} \approx a_m \beta_m$. Whenever $m \ge k + 2$, the observation length obeys $M \le 4^m q_{m-1}$, and a one-step Ostrowski-type decomposition (Lemma~4.1) shows that $x + i \pi(\alpha_a)$ cannot enter $H_m$ for any $0 \le i < M$ unless the basepoint $x$ itself already belongs to $H_m \cup H_{m-1}$. Equivalently, along the entire $M$-step segment, the tail hole configuration $(H_m)_{m \ge k+2}$ is rigidly frozen to the basepoint $x$ up to a single-scale shift $m \mapsto m - 1$. Meanwhile, the prefix configuration $(H_m)_{1 \le m < k}$ oscillates on period $q_{k-1} \ll q_k \ll M$ and therefore equidistributes with error $O(q_{k-1}/q_k + q_k/M) \to 0$ (Lemma~4.3). Only the two transition scales $m \in \{k, k+1\}$ can be entered and exited macroscopically during the $M$-step window.
+
+2. \emph{Why the zero threshold produces $[0, \mu(D)]$, and finite counts produce a top band.} For $D = C^{\mathrm{int}}(a, k_0)$, entering the single transition hole $H_k$ immediately ejects the orbit from $D$ for an entire contiguous run of length $S_k = (4^{k+1} + 1) q_k$. Choosing $M \approx S_k / (1 - \lambda)$ for any $\lambda \in (0, 1]$ creates a fraction $1 - \lambda$ of steps blocked by $H_k$ followed by a fraction $\lambda$ of steps lying in $\bigcap_{m \ge k} F_m$ along which the prefix $\bigcap_{k_0 \le m < k} F_m$ equidistributes with density $\mu(D)$, producing the exact limit $\lambda \mu(D)$. For $C_r = C^{\mathrm{cnt}}(a, r)$ ($r \ge 3$), the same orbit spends a fraction $1 - \lambda$ in $H_k$ (leaving budget $r - 1$ for prefix holes, density $\mu(C_{r-1})$) and a fraction $\lambda$ outside $H_k$ (leaving budget $r$, density $\mu(C_r)$), tracing out every convex combination $(1 - \lambda) \mu(C_{r-1}) + \lambda \mu(C_r) \in [\mu(C_{r-1}), \mu(C_r)]$. Yet no positive limit below $\mu(C_{r-3})$ can ever occur: if $x$ belongs to infinitely many $H_m$, the entire forward orbit of $x$ stays outside $C_r$ (yielding limit $0$), while if $x$ belongs to only finitely many $H_m$, then for large $M$ the tail $m \ge k + 2$ contributes zero holes and the two transition scales $\{k, k+1\}$ contribute at most two holes (plus one budget unit absorbed by the core lemma), guaranteeing asymptotic density at least $\mu(C_{r-3})$.
+
+3. \emph{Why harmonic weights with threshold $\sqrt{2}$ collapse the top band to a single point.} In $C = C^{\mathrm{harm}}(a, k_0)$, the transition scales $\{k, k+1\}$ carry weight at most $1/k + 1/(k+1) \le 2/k \to 0$ rather than a fixed integer penalty. Define the basepoint harmonic sum $W(x) = \sum_{k=k_0}^{\infty} k^{-1} \mathbf{1}_{H_k}(x) \in [0, \infty]$.
+
+- If $W(x) = \infty$, the one-step predecessor shift halves the harmonic sum at worst: for every fixed $i \ge 0$, every $m$ sufficiently large with $x \in H_m$ forces $x + i \pi(\alpha_a) \in H_m \cup H_{m+1}$ (the backward predecessor principle, Lemma~4.2), contributing at least $1/(2(m+1))$ at consecutive disjoint pairs and pushing $\sum_{k \ge k_0} k^{-1} \mathbf{1}_{H_k}(x + i \pi(\alpha_a))$ past $\sqrt{2}$. Hence $x + i \pi(\alpha_a) \notin C$ for all $i \ge 0$, and $A_{n+1}(\alpha_a, C; x) = 0$ identically.
+
+- If $W(x) < \infty$, then as $k \to \infty$ both the transition penalty $1/k + 1/(k+1)$ and the convergent tail $\sum_{m \ge k+1} m^{-1} \mathbf{1}_{H_m}(x)$ are smaller than any prescribed $\eta / 4 > 0$. Thus every step $0 \le i < M$ whose prefix weight satisfies $\sum_{k_0 \le m < k} m^{-1} \mathbf{1}_{H_m}(x + i \pi(\alpha_a)) \le \sqrt{2} - \eta$ automatically has total weight at most $\sqrt{2} - \eta / 2 < \sqrt{2}$ and lies in $C$. This yields $\liminf_{n \to \infty} A_{n+1}(\alpha_a, C; x) \ge \mu(D_\eta)$, where $D_\eta = \{z : \sup_N \sum_{k \in [k_0, N]} k^{-1} \mathbf{1}_{H_k}(z) \le \sqrt{2} - \eta\}$. Because $\sum_{k=1}^{\infty} \mu(H_k) < \infty$, the first Borel--Cantelli lemma guarantees that $\mu$-almost every $z \in \mathbb{T}$ lies in only finitely many $H_k$; for any such $z$, the sum $\sum_{k \ge k_0} k^{-1} \mathbf{1}_{H_k}(z)$ is a finite sum of unit fractions, hence \emph{rational}, and therefore cannot equal the irrational threshold $\sqrt{2}$. Consequently $\mu(D_\eta) \uparrow \mu(C)$ as $\eta \downarrow 0$, forcing $\lim_{n \to \infty} A_{n+1}(\alpha_a, C; x) = \mu(C)$. Had $\tau$ been chosen rational (say $\tau = 1$), the boundary $\{z : \sum k^{-1} \mathbf{1}_{H_k}(z) = 1\}$ would contain positive-measure atoms such as $H_1 \cap \bigcap_{k \ge 2} F_k$, creating a genuine measure jump at $\tau$ and re-opening a continuous band as in Theorem~1.5; irrationality of $\tau = \sqrt{2}$ removes every atom simultaneously.
+
+4. \emph{Orbit-index endpoint spacing for the measure support core.} Passing from each raw sublevel set $R$ to $\mathrm{core}(R)$ creates a subtle point-set obligation: in proving lower bounds on Birkhoff averages we must show that a specific orbit point $z_0 = x + i \pi(\alpha_a)$ with strict weight slack lies in $\mathrm{core}(R)$, not merely in $R$. If $z_0$ happens to sit on a boundary point of one or more thick sets $F_k$, small balls around $z_0$ unavoidably protrude into the corresponding holes $H_k$. If infinitely many distinct boundaries $\partial F_k$ could pass through $z_0$ simultaneously, even a positive slack $\eta / 2$ could be overwhelmed in every ball around $z_0$. We prevent this cleanly by placing the endpoints of $B_k$ at exact algebraic combinations of $\beta_{k-1}, \beta_k, \beta_{k+1}$ so that every single point of $\partial F_k$ lies in the finite forward orbit slice $\{t \pi(\alpha_a) : q_k < t < q_{k+1}\}$ (Lemma~3.7). By irrationality of $\alpha_a$, the boundary sets $(\partial F_k)_{k \ge 1}$ are pairwise disjoint, and by the best-approximation inequality for convergents, any two boundary points from distinct levels $k_1 \neq k_2$ below $M$ are separated by at least $\beta_{M-1}$. Thus every $z_0 \in \mathbb{T}$ touches at most one boundary $\partial F_{j_*}$ across all scales simultaneously; combining this with a three-gap local tail measure estimate (Lemma~3.6) shows that adding at most one large-index hole $H_{j_*}$ preserves membership in $R$ on a positive-measure subset of every ball around $z_0$ (Proposition~3.8).
+
+The remainder of the paper is organized as follows. Section~2 treats Haar measure on $\mathbb{T}$, the measure support core and one-dimensional Cantor homeomorphism, and the proof of Proposition~1.1. Section~3 establishes the convergent identities (Proposition~1.2), scale-hole geometry, three-gap local measure bound, and orbit-index endpoint spacing. Section~4 proves the forward and backward one-step predecessor lemmas and prefix cell-partition equidistribution. Section~5 proves Theorems~1.3, 1.4, 1.5, 1.6, and Corollary~1.7, including the unified nested-window mixing-orbit theorem. Section~6 presents explicit numerical invariants for the canonical witness $a_n = 16^{n+1}$, discusses the remaining Diophantine open problem, and documents our complete formal verification.
+
+\section{Measure Support Core, Cantor Topology, and Universal Bounds}
+
+\subsection{Haar measure on the unit circle and the measure support core}
+
+Throughout we identify $\mathbb{T} = \mathbb{R}/\mathbb{Z}$ with the quotient additive group of $\mathbb{R}$ by the period lattice $\mathbb{Z}$. For any half-open interval $(a, b] \subset \mathbb{R}$ of length $0 \le b - a \le 1$, restriction of the measure-preserving equivalence $\mathbb{T} \simeq (a, a + 1]$ shows that $\mu(\pi((a, b])) = b - a$. Since singletons have zero Haar measure on $\mathbb{T}$, the same formula
+\begin{equation}
+\mu(\pi(I)) = b - a \qquad (0 \le b - a \le 1) \tag{14}
+\end{equation}
+
+holds whenever $I$ is any of $(a, b)$, $[a, b)$, $(a, b]$, or $[a, b]$, and $\mu(\mathbb{T}) = 1$. Moreover, the projection $\pi : \mathbb{R} \to \mathbb{T}$ is $1$-Lipschitz ($d_{\mathbb{T}}(\pi(u), \pi(v)) \le |u - v|$) and is a local isometry on arcs of length strictly less than $1$: if $|u - v| < 1$ and $\pi(u) = \pi(v)$, then $u = v$.
+
+\begin{lemma}[Measure support core and fat Cantor criterion]
+Let $S \subseteq \mathbb{T}$ be a closed subset.
+
+(a) $\mathrm{core}(S)$ is a closed subset of $S$ satisfying $\mu(S \setminus \mathrm{core}(S)) = 0$, $\mu(\mathrm{core}(S)) = \mu(S)$, and having no isolated points in the subspace topology.
+
+(b) If in addition $\mathrm{int}(S) = \emptyset$ and $\mu(S) > 0$, then $\mathrm{core}(S)$ is a fat Cantor set on $\mathbb{T}$.
+\end{lemma}
+
+\begin{proof}
+(a) If $z \notin S$, openness of $\mathbb{T} \setminus S$ gives $\varepsilon > 0$ with $B_{\mathbb{T}}(z, \varepsilon) \cap S = \emptyset$, so $\mu(S \cap B_{\mathbb{T}}(z, \varepsilon)) = 0$ and $z \notin \mathrm{core}(S)$; hence $\mathrm{core}(S) \subseteq S$. Similarly, if $z \notin \mathrm{core}(S)$, choose $\varepsilon > 0$ with $\mu(S \cap B_{\mathbb{T}}(z, \varepsilon)) = 0$. For every $w \in B_{\mathbb{T}}(z, \varepsilon / 2)$, the triangle inequality yields $B_{\mathbb{T}}(w, \varepsilon / 2) \subseteq B_{\mathbb{T}}(z, \varepsilon)$, so $\mu(S \cap B_{\mathbb{T}}(w, \varepsilon / 2)) = 0$ and $w \notin \mathrm{core}(S)$. Thus $\mathbb{T} \setminus \mathrm{core}(S)$ is open and $\mathrm{core}(S)$ is closed.
+
+By second countability of the compact metric space $\mathbb{T}$ (using the countable cover of $S \setminus \mathrm{core}(S)$ by open balls $B$ with $\mu(S \cap B) = 0$ and passing to a countable subcover by Lindelof's property), $S \setminus \mathrm{core}(S)$ is covered by countably many sets of $\mu$-measure zero, hence $\mu(S \setminus \mathrm{core}(S)) = 0$. Since $\mathrm{core}(S)$ is closed (hence measurable) and contained in $S$, additivity yields $\mu(\mathrm{core}(S)) = \mu(S)$.
+
+To verify that $\mathrm{core}(S)$ has no isolated points, take $z \in \mathrm{core}(S)$ and any $\varepsilon > 0$. By (10) and $\mu(\{z\}) = 0$, together with $\mu(S \setminus \mathrm{core}(S)) = 0$, we have
+\begin{equation*}
+\mu((\mathrm{core}(S) \setminus \{z\}) \cap B_{\mathbb{T}}(z, \varepsilon)) = \mu(\mathrm{core}(S) \cap B_{\mathbb{T}}(z, \varepsilon)) = \mu(S \cap B_{\mathbb{T}}(z, \varepsilon)) > 0.
+\end{equation*}
+
+In particular, $(\mathrm{core}(S) \setminus \{z\}) \cap B_{\mathbb{T}}(z, \varepsilon)$ is non-empty, so $z$ is not isolated in $\mathrm{core}(S)$.
+
+(b) Assume $\mathrm{int}(S) = \emptyset$ and $\mu(S) > 0$. Set $K = \mathrm{core}(S)$. By (a), $K$ is closed (hence compact in $\mathbb{T}$), has $\mu(K) = \mu(S) > 0$ (hence $K \neq \emptyset$), has no isolated points, and satisfies $\mathrm{int}(K) \subseteq \mathrm{int}(S) = \emptyset$. We construct an explicit homeomorphism $K \simeq \{0, 1\}^{\mathbb{N}}$, reproducing the one-dimensional case of the Brouwer characterization of Cantor space (Theorem~7.4 of \cite{r6}). Since $\mathrm{int}(K) = \emptyset$, there is a point $p_0 \in \mathbb{T} \setminus K$; choosing $u_0 \in \mathbb{R}$ with $\pi(u_0) = p_0$ and $\delta \in (0, 1/4)$ with $B_{\mathbb{T}}(p_0, \delta) \cap K = \emptyset$, the restriction of $\pi$ maps the compact set $K_0 = \pi^{-1}(K) \cap [u_0 + \delta / 2, u_0 + 1 - \delta / 2] \subset \mathbb{R}$ continuously and bijectively onto $K$, hence homeomorphically onto $K$. Thus $K_0 \subset \mathbb{R}$ is non-empty, compact, has no isolated points, and contains no non-empty open interval (so $\mathbb{R} \setminus K_0$ is dense in $\mathbb{R}$).
+
+Call a set $J \subseteq \mathbb{R}$ a \emph{good piece} of $K_0$ if $J = [a, b]$ with $a < b$, $a, b \notin K_0$, and $K_0 \cap [a, b] \neq \emptyset$. Then $K_0 \cap [a, b] = K_0 \cap (a, b)$ is clopen in $K_0$ and compact, and its minimum $m = \min(K_0 \cap [a, b])$ and maximum $M = \max(K_0 \cap [a, b])$ satisfy $a < m < M < b$ (since $K_0$ has no isolated points, $K_0 \cap [a, b]$ has at least two elements). Given any good piece $[a, b]$, let $c = (m + M)/2 \in (m, M)$. Using density of $\mathbb{R} \setminus K_0$, if $b - a > 0$ we select a gap point $g \in \mathbb{R} \setminus K_0$ inside $(m, M)$ as close to $c$ as possible: if there is a gap point in $(\max(m, (2 m + M)/3), \min(M, (m + 2 M)/3))$ we choose $g$ there, so both $g - m \le \frac{2}{3}(M - m)$ and $M - g \le \frac{2}{3}(M - m)$; otherwise no point of $((2 m + M)/3, (m + 2 M)/3)$ lies in $\mathbb{R} \setminus K_0$, contradicting density of $\mathbb{R} \setminus K_0$. Consequently $[a, g]$ and $[g, b]$ are disjoint-on-$K_0$ good pieces whose $K_0$-diameters satisfy
+\begin{equation}
+\mathrm{diam}(K_0 \cap [a, g]) \le \frac{2}{3} \mathrm{diam}(K_0 \cap [a, b]), \qquad \mathrm{diam}(K_0 \cap [g, b]) \le \frac{2}{3} \mathrm{diam}(K_0 \cap [a, b]), \tag{15}
+\end{equation}
+
+and $K_0 \cap [a, b] = (K_0 \cap [a, g]) \sqcup (K_0 \cap [g, b])$. Starting from a single good piece $J_\emptyset = [\min K_0 - 1, \max K_0 + 1]$ and iterating recursively over binary words $w \in \{0, 1\}^n$ defines a binary tree of non-empty compact clopen slices $K_w = K_0 \cap J_w$ with $K_w = K_{w 0} \sqcup K_{w 1}$ and $\mathrm{diam}(K_w) \le (2/3)^n \mathrm{diam}(K_0) \to 0$. For each $\omega \in \{0, 1\}^{\mathbb{N}}$, Cantor's intersection theorem implies that $\bigcap_{n=0}^{\infty} K_{\omega \upharpoonright n}$ is a singleton $\{\Phi(\omega)\}$. Distinct sequences diverge at some level $n$ and land in disjoint slices, so $\Phi$ is injective; every $x \in K_0$ belongs to a unique $K_w$ at each level $n$, so $\Phi$ is surjective; and for any $n$, two sequences agreeing on their first $n$ coordinates map into the same slice of diameter at most $(2/3)^n \mathrm{diam}(K_0)$, so $\Phi : \{0, 1\}^{\mathbb{N}} \to K_0$ is continuous. As a continuous bijection from the compact space $\{0, 1\}^{\mathbb{N}}$ to the Hausdorff space $K_0$, $\Phi$ is a homeomorphism. Composing with $\pi|_{K_0}$ gives a homeomorphism $K \simeq \{0, 1\}^{\mathbb{N}}$, proving that $K$ is a fat Cantor set.
+\end{proof}
+
+\subsection{Proof of Proposition~1.1: universal bounds and pointwise dichotomy}
+
+We collect three elementary ingredients for Proposition~1.1: topological properties of fat Cantor sets, discrepancy of coprime rotation blocks on half-open arcs, and a discrete intermediate-value argument for slowly varying sequences.
+
+\begin{lemma}[Single-step variation and two-point dichotomy]
+For every $\alpha \in \mathbb{R}$, every $C \subseteq \mathbb{T}$, every $x \in \mathbb{T}$, and every $n \ge 1$, one has $0 \le A_n(\alpha, C; x) \le 1$ and
+\begin{equation}
+|A_{n+1}(\alpha, C; x) - A_n(\alpha, C; x)| \le \frac{1}{n + 1}. \tag{16}
+\end{equation}
+
+Consequently, if $\gamma > 0$ and $\mathcal{B}_\alpha(C) \subseteq \{0, \gamma\}$, then for every $x \in \mathbb{T}$ the full sequence $n \mapsto A_{n+1}(\alpha, C; x)$ converges either to $0$ or to $\gamma$.
+\end{lemma}
+
+\begin{proof}
+Writing $S_n = \sum_{i=0}^{n-1} \mathbf{1}_C(x + i \pi(\alpha)) \in [0, n]$, we have
+\begin{equation*}
+A_{n+1}(\alpha, C; x) - A_n(\alpha, C; x) = \frac{n \mathbf{1}_C(x + n \pi(\alpha)) - S_n}{n (n + 1)}.
+\end{equation*}
+
+Since $-n \le n \mathbf{1}_C(x + n \pi(\alpha)) - S_n \le n$, dividing by $n (n + 1)$ yields (16).
+
+Now assume $\gamma > 0$ and $\mathcal{B}_\alpha(C) \subseteq \{0, \gamma\}$, and fix $x \in \mathbb{T}$. Put $u_n = A_{n+1}(\alpha, C; x) \in [0, 1]$, so $|u_{n+1} - u_n| \le 1/(n+2)$. We first claim that for every $\varepsilon \in (0, \gamma / 3)$ there exists $N_\varepsilon$ such that for all $n \ge N_\varepsilon$, either $|u_n| < \varepsilon$ or $|u_n - \gamma| < \varepsilon$. Were this false, one could pick a strictly increasing sequence $(t_j)_{j \ge 0}$ with $u_{t_j} \in [0, 1] \setminus ((-\varepsilon, \varepsilon) \cup (\gamma - \varepsilon, \gamma + \varepsilon))$; by Bolzano--Weierstrass a further strictly increasing subsequence would converge to some $y \in \mathcal{B}_\alpha(C)$ with $y \notin \{0, \gamma\}$, contradicting $\mathcal{B}_\alpha(C) \subseteq \{0, \gamma\}$.
+
+Apply this claim at $\varepsilon_0 = \gamma / 4$ to obtain $N_0$, and increase $N_0$ so that $1/(N_0 + 2) < \gamma / 2$. Then for every $n \ge N_0$ either $u_n < \gamma / 4$ or $u_n > 3 \gamma / 4$, and because $|u_{n+1} - u_n| \le 1/(n + 2) < \gamma / 2$, the sequence cannot jump from $(-\infty, \gamma / 4)$ into $(3 \gamma / 4, \infty)$ or back in a single step. By induction on $n \ge N_0$, either $u_n < \gamma / 4$ for all $n \ge N_0$ or $u_n > 3 \gamma / 4$ for all $n \ge N_0$. In the first case, for any $\varepsilon \in (0, \gamma / 4)$ and all $n \ge \max(N_0, N_\varepsilon)$, the alternative $|u_n - \gamma| < \varepsilon$ implies $u_n > 3 \gamma / 4$ and is excluded, so $|u_n| < \varepsilon$ and $u_n \to 0$. In the second case, symmetrically $|u_n - \gamma| < \varepsilon$ for all $n \ge \max(N_0, N_\varepsilon)$, so $u_n \to \gamma$.
+\end{proof}
+
+\begin{lemma}[Coprime rotation-block discrepancy on arcs and prefix averaging]
+Let $\alpha \in \mathbb{R}$, let $q \ge 1$ be an integer, and let $p \in \mathbb{Z}$ satisfy $\gcd(|p|, q) = 1$ and $|q \alpha - p| < 1/q$.
+
+(a) For any interval $[a, b) \subseteq [0, 1]$ with $0 \le a \le b \le 1$ and any $w \in \mathbb{T}$,
+\begin{equation}
+\left|\sum_{i=0}^{q-1} \mathbf{1}_{\pi([a, b))}(w + i \pi(\alpha)) - q (b - a)\right| \le 4. \tag{17}
+\end{equation}
+
+(b) More generally, if $V \subseteq \mathbb{T}$, $\rho \in [0, 1]$, and $E \ge 0$ satisfy $|\sum_{i=0}^{q-1} \mathbf{1}_V(w + i \pi(\alpha)) - q \rho| \le E$ for all $w \in \mathbb{T}$, then for every $x \in \mathbb{T}$ and every $M \ge 1$,
+\begin{equation}
+|A_M(\alpha, V; x) - \rho| \le \frac{E}{q} + \frac{q}{M}. \tag{18}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+(a) Write $\alpha = p/q + \delta$ with $|\delta| < 1/q^2$, so for $0 \le i < q$ we have $|i \delta| < 1/q$. Lift $w = \pi(w_0)$ with $w_0 \in [0, 1)$, let $\theta = \{q w_0\} \in [0, 1)$, and write $w_0 = (m_0 + \theta)/q$ with $m_0 \in \{0, \ldots, q - 1\}$. Because $\gcd(|p|, q) = 1$, as $i$ ranges over $\{0, \ldots, q - 1\}$ the residues $r(i) = (m_0 + i p) \bmod q$ permute $\{0, \ldots, q - 1\}$, and $w_0 + i \alpha \equiv (r(i) + \theta)/q + i \delta \pmod{1}$. Set $x_r = (r + \theta)/q \in [0, 1)$. Whenever $x_r \in [a + 1/q, b - 1/q)$, we have $x_r + i \delta \in (a, b) \subseteq [0, 1)$ and so $w + i \pi(\alpha) \in \pi([a, b))$; conversely, whenever $w + i \pi(\alpha) \in \pi([a, b))$ and $1 \le r \le q - 2$, one has $x_r + i \delta \in (0, 1)$, hence $x_r + i \delta \in [a, b)$ and $x_r \in (a - 1/q, b + 1/q)$. Since the grid points $(r + \theta)/q$ are spaced by $1/q$, any subinterval $J \subseteq \mathbb{R}$ of length $L \ge 0$ contains between $q L - 1$ and $q L + 1$ such points (taking the integers $r$ with $q \inf J - \theta \le r \le q \sup J - \theta$). Thus the sum in (17) is at least $\max(0, q (b - a - 2/q) - 1) \ge q (b - a) - 3 \ge q (b - a) - 4$. For the upper bound, since $|i \delta| < 1/q$, every hit $w + i \pi(\alpha) \in \pi([a, b))$ either falls directly in $[a, b)$ without wrapping---forcing $x_r \in (a - 1/q, b + 1/q)$---or wraps below $0$ at $r = 0$ (which implies $x_0 + i \delta + 1 \in [a, b)$ and hence $b > 1 - 1/q$) or wraps above $1$ at $r = q - 1$ (which implies $x_{q-1} + i \delta - 1 \in [a, b)$ and hence $a < 1/q$). If no wrap occurs, $(a - 1/q, b + 1/q)$ has length $2/q + (b - a)$ and contains at most $q (b - a) + 3$ grid points; if $b > 1 - 1/q$, then $(a - 1/q, b + 1/q) \cap [0, 1) = (a - 1/q, 1)$ has length $1 - a + 1/q < b - a + 2/q$ and in fact at most $q (1 - a) + 1 < q (b - a) + 2$ grid points in $\{1, \ldots, q - 2\}$, giving at most $q (b - a) + 4$ hits after adding $r \in \{0, q - 1\}$; symmetrically, if $a < 1/q$, then $[0, b + 1/q)$ contains at most $q b + 1 < q (b - a) + 2$ grid points in $\{1, \ldots, q - 2\}$, again giving at most $q (b - a) + 4$ hits. This proves (17).
+
+(b) Write $M = m q + s$ with $m = \lfloor M / q \rfloor$ and $0 \le s < q$. Splitting $\{0, \ldots, M - 1\}$ into the $m$ consecutive blocks $\{b q, \ldots, b q + q - 1\}$ ($0 \le b < m$) and the remainder $\{m q, \ldots, M - 1\}$ gives
+\begin{equation*}
+\begin{aligned}
+\left|\sum_{i=0}^{M-1} \mathbf{1}_V(x + i \pi(\alpha)) - M \rho\right|
+  &\le \sum_{b=0}^{m-1} \left|\sum_{i=0}^{q-1} \mathbf{1}_V(x + (b q + i) \pi(\alpha)) - q \rho\right| \\
+  &\quad + \left|\sum_{j=0}^{s-1} \mathbf{1}_V(x + (m q + j) \pi(\alpha)) - s \rho\right|.
+\end{aligned}
+\end{equation*}
+
+The first term is at most $m E \le (M / q) E$, and the second is the absolute difference of two quantities in $[0, s]$, hence at most $s < q$. Dividing by $M$ yields (18).
+\end{proof}
+
+\begin{proof}[Proof of Proposition~1.1]
+Let $C \subseteq \mathbb{T}$ be a fat Cantor set, with a homeomorphism $\psi : C \to \{0, 1\}^{\mathbb{N}}$ and $\mu(C) > 0$. Then $C = \psi^{-1}(\{0, 1\}^{\mathbb{N}})$ is compact (as the continuous image of $\{0, 1\}^{\mathbb{N}}$ under $\psi^{-1}$), hence closed in $\mathbb{T}$, with $0 < \mu(C) \le \mu(\mathbb{T}) = 1$. Moreover, $\mathrm{int}(C) = \emptyset$: any non-empty open subset of $\mathbb{T}$ contains a non-degenerate connected open arc $\pi((u, v))$, which cannot embed in the totally disconnected space $\{0, 1\}^{\mathbb{N}}$.
+
+Next observe that $0 \in \mathcal{B}_\alpha(C)$ for every $\alpha \in \mathbb{R}$. For each $i \in \mathbb{N}$, the rotated complement $U_i = R_\alpha^{-i}(\mathbb{T} \setminus C)$ is open and dense in $\mathbb{T}$ because $R_\alpha$ is a homeomorphism and $\mathrm{int}(C) = \emptyset$. By the Baire category theorem in the complete metric space $\mathbb{T}$, the intersection $\bigcap_{i=0}^{\infty} U_i$ is dense and in particular non-empty. Any $x \in \bigcap_{i=0}^{\infty} U_i$ satisfies $x + i \pi(\alpha) \notin C$ for all $i \ge 0$, so $A_{n+1}(\alpha, C; x) = 0$ for all $n \ge 0$, witnessing $0 \in \mathcal{B}_\alpha(C)$ along $t_j = j$.
+
+This already yields part (b): if $\mathcal{B}_\alpha(C) = \{0, \mu(C)\}$, then $\mu(C) \in \mathcal{B}_\alpha(C)$ and Lemma~2.2 (with $\gamma = \mu(C) > 0$) gives the pointwise convergence dichotomy; conversely, if $\mu(C) \in \mathcal{B}_\alpha(C)$ and every $x \in \mathbb{T}$ has $A_{n+1}(\alpha, C; x)$ converging to $0$ or $\mu(C)$, then every subsequential limit lies in $\{0, \mu(C)\}$, while both $0$ and $\mu(C)$ lie in $\mathcal{B}_\alpha(C)$.
+
+For part (a), assume $\alpha$ is irrational and take any $y \in \mathcal{B}_\alpha(C)$, witnessed by $x \in \mathbb{T}$ and a strictly increasing $(t_j)_{j \ge 0}$ with $A_{t_j + 1}(\alpha, C; x) \to y$. Since $A_n \ge 0$, we have $y \ge 0$. Fix $\varepsilon > 0$. By outer regularity of the finite Borel measure $\mu$ on $\mathbb{T}$, choose an open set $U \supseteq C$ with $\mu(U) < \mu(C) + \varepsilon / 2$. Covering the compact set $C$ by finitely many projected open arcs $\pi((u_\ell, v_\ell)) \subseteq U$ of lengths $0 < v_\ell - u_\ell < 1/2$, enlarging each to $\pi([u_\ell, v_\ell)) \subseteq U$ (choosing the endpoints slightly inside $U$), splitting modulo $1$ into subintervals of $[0, 1]$, and sorting all distinct endpoints decomposes their union as $V = \bigsqcup_{s=1}^{L} \pi([a_s, b_s))$ with $0 \le a_1 < b_1 \le \ldots \le a_L < b_L \le 1$ and $C \subseteq V \subseteq U$. By (14) and pairwise disjointness, $\mu(V) = \sum_{s=1}^{L} (b_s - a_s) \le \mu(U) \le \mu(C) + \varepsilon / 2$. By Dirichlet's pigeonhole approximation for irrational $\alpha$, there exist arbitrarily large integers $q \ge 1$ and coprime $p \in \mathbb{Z}$ with $|q \alpha - p| < 1/q$ (taking a minimal-fraction pigeonhole pair and dividing $(p, q)$ by $\gcd(|p|, q)$); choose such $(p, q)$ with $4 L / q \le \varepsilon / 4$. Summing Lemma~2.3(a) over $s = 1, \ldots, L$ gives discrepancy $E = 4 L$, so Lemma~2.3(b) and $\mathbf{1}_C \le \mathbf{1}_V$ yield
+\begin{equation*}
+A_{t_j + 1}(\alpha, C; x) \le A_{t_j + 1}(\alpha, V; x) \le \mu(V) + \frac{\varepsilon}{4} + \frac{q}{t_j + 1} \le \mu(C) + \frac{3 \varepsilon}{4} + \frac{q}{t_j + 1}.
+\end{equation*}
+
+Sending $j \to \infty$ gives $y \le \mu(C) + 3 \varepsilon / 4$, and as $\varepsilon > 0$ was arbitrary, $y \le \mu(C)$.
+\end{proof}
+
+\section{Rapid Convergents, Scale Holes, and Orbit-Index Endpoint Spacing}
+
+\subsection{Continued-fraction convergents and proof of Proposition~1.2}
+
+Let $a : \mathbb{N} \to \mathbb{N}$ satisfy the rapid growth bound (4), in particular $a_n \ge 16$ for all $n \ge 0$, and let $(p_n, q_n)$ be given by (5). An immediate induction shows $q_n \ge 1$ for all $n$, strict monotonicity $q_0 < q_1 < q_2 < \ldots$, $q_{n+1} \ge a_n q_n \ge 16 q_n$ for all $n \ge 0$, and the classical determinant relation
+\begin{equation}
+p_{n+1} q_n - p_n q_{n+1} = (-1)^n \qquad (n \ge 0), \tag{19}
+\end{equation}
+
+from which $\gcd(p_n, q_n) = 1$ follows for every $n \ge 0$. Dividing (19) by $q_n q_{n+1}$ gives
+\begin{equation}
+\frac{p_{n+1}}{q_{n+1}} - \frac{p_n}{q_n} = \frac{(-1)^n}{q_n q_{n+1}}, \tag{20}
+\end{equation}
+
+so the even convergents $p_{2 m} / q_{2 m}$ increase strictly, the odd convergents $p_{2 m + 1} / q_{2 m + 1}$ decrease strictly, every even convergent lies below every odd convergent, and $|p_{n+1}/q_{n+1} - p_n/q_n| = (q_n q_{n+1})^{-1} \le 16^{-n}$ is Cauchy. Hence $\alpha_a = \lim_{n \to \infty} p_n / q_n$ exists and lies strictly between $p_{2 m} / q_{2 m}$ and $p_{2 m + 1} / q_{2 m + 1}$ for every $m \ge 0$. At $m = 0$, $p_0 / q_0 = 0$ and $p_1 / q_1 = 1/a_0 \le 1/16$; in fact $\alpha_a < p_1 / q_1 \le 1/16$ and $\alpha_a > p_2 / q_2 > 0$, so $\alpha_a \in (0, 1/16)$.
+
+\begin{proof}[Proof of Proposition~1.2]
+Using the signed error definition (6), the recurrence (5) yields for every $n \ge 0$ (including $n = 0$ with $\beta_{-1} = 1$, since $\beta_1 = -(a_0 \alpha_a - 1) = 1 - a_0 \beta_0$) the exact three-term step identity
+\begin{equation}
+\beta_{n-1} = a_n \beta_n + \beta_{n+1} \qquad (n \ge 0). \tag{21}
+\end{equation}
+
+Combined with (19), the quantity $I_n = q_{n+1} \beta_n + q_n \beta_{n+1}$ obeys $I_{n+1} = (a_{n+1} q_{n+1} + q_n) \beta_{n+1} + q_{n+1} (\beta_n - a_{n+1} \beta_{n+1}) = I_n$, and at $n = 0$ we have $I_0 = a_0 \alpha_a + 1 \cdot (1 - a_0 \alpha_a) = 1$, establishing (7) for all $n \ge 0$. Because $\alpha_a$ lies strictly between $p_n / q_n$ and $p_{n+1} / q_{n+1}$ with the alternating sign $(-1)^n (p_{n+1}/q_{n+1} - p_n/q_n) > 0$, we have $\beta_n > 0$ for all $n \ge 0$. Together with (7) and (21), this gives the sharp two-sided bounds
+\begin{equation}
+a_n \beta_n < \beta_{n-1} < (a_n + 1) \beta_n, \qquad \frac{1}{q_{n+1} + q_n} < \beta_n < \frac{1}{q_{n+1}} \qquad (n \ge 0). \tag{22}
+\end{equation}
+
+Irrationality of $\alpha_a$ is immediate: if $\alpha_a = u / v$ with $u \in \mathbb{Z}$ and $v \ge 1$, choose $n$ with $q_{n+1} > v$; then $0 < v \beta_n = |q_n u - p_n v| < v / q_{n+1} < 1$, impossible for a positive integer.
+
+For injectivity, observe from (22) that $\beta_{n-1} / \beta_n = a_n + \beta_{n+1} / \beta_n$ with $0 < \beta_{n+1} / \beta_n < 1/a_{n+1} \le 1/16 < 1$, whence $a_n = \lfloor \beta_{n-1} / \beta_n \rfloor$ for every $n \ge 0$. If $a, a'$ are rapid sequences with $\alpha_a = \alpha_{a'}$, then strong induction on $n$ recovers $p_k(a) = p_k(a')$, $q_k(a) = q_k(a')$, $\beta_k(a) = \beta_k(a')$, and consequently $a_n = \lfloor \beta_{n-1}(a) / \beta_n(a) \rfloor = \lfloor \beta_{n-1}(a') / \beta_n(a') \rfloor = a'_n$ for all $n \ge 0$. Thus $a = a'$.
+\end{proof}
+
+We also record the classical best-approximation lower bound for convergents \cite{r8}, which drives our disjointness and endpoint-spacing estimates.
+
+\begin{lemma}[Best approximation below $q_k$]
+For every rapid sequence $a$, every $k \ge 1$, and all integers $d, m \in \mathbb{Z}$ with $0 < |d| < q_k$, one has
+\begin{equation}
+|d \alpha_a - m| \ge \beta_{k-1}. \tag{23}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By replacing $(d, m)$ with $(-d, -m)$ we may assume $1 \le d < q_k$. Using (19), solve the unimodular linear system $d = u q_{k-1} + v q_k$, $m = u p_{k-1} + v p_k$ in integers $u = (-1)^{k-1} (m q_k - d p_k)$ and $v = (-1)^k (m q_{k-1} - d p_{k-1})$. Then
+\begin{equation*}
+d \alpha_a - m = (-1)^{k-1} (u \beta_{k-1} - v \beta_k).
+\end{equation*}
+
+If $u = 0$ then $d = v q_k$, contradicting $1 \le d < q_k$. If $v = 0$ then $|d \alpha_a - m| = |u| \beta_{k-1} \ge \beta_{k-1}$. If $u \neq 0$ and $v \neq 0$, then $1 \le d = u q_{k-1} + v q_k < q_k$ forces $u$ and $v$ to have opposite signs, so $u \beta_{k-1}$ and $-v \beta_k$ have the same sign and $|d \alpha_a - m| = |u| \beta_{k-1} + |v| \beta_k > \beta_{k-1}$.
+\end{proof}
+
+\subsection{Scale sets, hole measures, and iterated arc density}
+
+Fix a rapid partial-quotient sequence $a$ and write $\alpha = \alpha_a$, $p_n = p_n(a)$, $q_n = q_n(a)$, $\beta_n = \beta_n(a)$. Recall from (8)--(9) the signed base interval $B_k$ ($k \ge 1$), the thick set $F_k$, and the open hole $H_k = \mathbb{T} \setminus F_k$. By (21), the length of $B_k$ is
+\begin{equation}
+|B_k| = h_k - \ell_k = \beta_{k-1} - \beta_k - \beta_{k+1} - (4^{k+1} + 1) \beta_k = (a_k - 4^{k+1} - 2) \beta_k. \tag{24}
+\end{equation}
+
+Since $a_k \ge 16^{k+1} = (4^{k+1})^2 \ge 16 \cdot 4^{k+1} > 4^{k+1} + 4$ for every $k \ge 0$, we have $|B_k| > 2 \beta_k > 0$. Moreover, $B_k \subset (\beta_k, \beta_{k-1} - \beta_k)$ for odd $k$ and $B_k \subset (-(\beta_{k-1} - \beta_k), -\beta_k)$ for even $k$.
+
+\begin{lemma}[Disjointness and Haar measure of $F_k$ and $H_k$]
+For every $k \ge 1$, the $q_k$ compact arcs $\pi(B_k + r \alpha)$ ($0 \le r < q_k$) are pairwise disjoint, $F_k$ is compact, $H_k$ is open, and
+\begin{equation}
+\mu(F_k) = q_k (a_k - 4^{k+1} - 2) \beta_k, \qquad 0 < \mu(H_k) < \frac{4^{k+1} + 4}{a_k} < \frac{1}{2 \cdot 4^k}. \tag{25}
+\end{equation}
+
+Consequently, for every $k_0 \ge 1$, the series $\sum_{k=k_0}^{\infty} \mu(H_k)$ converges and satisfies
+\begin{equation}
+\sum_{k=k_0}^{\infty} \mu(H_k) < \frac{1}{6 \cdot 4^{k_0 - 1}}. \tag{26}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Suppose $0 \le r_1, r_2 < q_k$ and $u_1, u_2 \in B_k$ satisfy $\pi(u_1 + r_1 \alpha) = \pi(u_2 + r_2 \alpha)$, so $(r_1 - r_2) \alpha - m = u_2 - u_1$ for some $m \in \mathbb{Z}$. Since $|u_2 - u_1| \le |B_k| < \beta_{k-1} - 2 \beta_k < \beta_{k-1}$, if $r_1 \neq r_2$ we have $0 < |r_1 - r_2| < q_k$ and $|(r_1 - r_2) \alpha - m| < \beta_{k-1}$, contradicting Lemma~3.1. Thus $r_1 = r_2$ (and since $\beta_{k-1} \le \beta_0 < 1/16 < 1$, also $u_1 = u_2$). Hence $F_k$ is a finite disjoint union of $q_k$ compact arcs each of measure $|B_k|$, giving the formula for $\mu(F_k)$ via (14).
+
+For $\mu(H_k) = 1 - \mu(F_k)$, substitute the conservation law (7) together with $q_{k+1} = a_k q_k + q_{k-1}$:
+\begin{equation}
+\begin{aligned}
+\mu(H_k) &= (a_k q_k + q_{k-1}) \beta_k + q_k \beta_{k+1} - q_k (a_k - 4^{k+1} - 2) \beta_k \\
+&= \left((4^{k+1} + 2) q_k + q_{k-1}\right) \beta_k + q_k \beta_{k+1}.
+\end{aligned} \tag{27}
+\end{equation}
+
+Every term on the right is strictly positive, so $\mu(H_k) > 0$. Using $q_{k-1} \le q_k$, $\beta_{k+1} < \beta_k$, and $a_k q_k \beta_k < q_{k+1} \beta_k < 1$ from (7), we obtain $\mu(H_k) < (4^{k+1} + 4) q_k \beta_k < (4^{k+1} + 4) / a_k$. Since $a_k \ge 16^{k+1} = 16 \cdot 4^k \cdot 4^k$ and $2 (4^{k+1} + 4) = 8 \cdot 4^k + 8 \le 10 \cdot 4^k < 16 \cdot 4^k$ for all $k \ge 1$, it follows that $(4^{k+1} + 4) / a_k < 1 / (2 \cdot 4^k)$. Summing the geometric bound over $k = k_0 + j$ ($j \ge 0$) yields
+\begin{equation*}
+\sum_{k=k_0}^{\infty} \mu(H_k) < \sum_{j=0}^{\infty} \frac{1}{2 \cdot 4^{k_0 + j}} = \frac{1}{2 \cdot 4^{k_0}} \cdot \frac{4}{3} = \frac{1}{6 \cdot 4^{k_0 - 1}}. \qedhere
+\end{equation*}
+\end{proof}
+
+For use in constructing holes in every open arc and in building nested cascades of hole memberships, note that every point in the short corridor between $0$ and the near endpoint of $B_k$ projects into $H_k$:
+
+\begin{lemma}[Small-gap hole criterion]
+Let $k \ge 1$ and $0 \le r < q_k$. Suppose $w \in (-\beta_k, \ell_k)$ when $k$ is odd, or $w \in (-\ell_k, \beta_k)$ when $k$ is even. Then $\pi(w + r \alpha) \in H_k$.
+\end{lemma}
+
+\begin{proof}
+Assume $\pi(w + r \alpha) \in F_k$, so $\pi(w + r \alpha) = \pi(u + r' \alpha)$ for some $0 \le r' < q_k$ and $u \in B_k$; thus $(r - r') \alpha - m = u - w$ for some $m \in \mathbb{Z}$. For odd $k$, $u \in [\ell_k, \beta_{k-1} - \beta_k]$ and $w \in (-\beta_k, \ell_k)$ yield $0 < u - w < \beta_{k-1}$; for even $k$, symmetrically $-\beta_{k-1} < u - w < 0$. In either case $0 < |u - w| < \beta_{k-1} < 1$. If $r = r'$ then $|m| = |u - w| \in (0, 1)$, impossible; if $r \neq r'$ then $0 < |r - r'| < q_k$ and $|(r - r') \alpha - m| < \beta_{k-1}$, contradicting Lemma~3.1.
+\end{proof}
+
+\begin{lemma}[Single-scale and iterated hole arcs inside any interval]
+Let $k \ge 1$ and let $c \in \mathbb{R}$, $L \in \mathbb{R}$ satisfy $L \ge 3 \beta_{k-1}$.
+
+(a) There exists $u \in \mathbb{R}$ with $c \le u$, $u + 3 \beta_k \le c + L$, and $\pi((u, u + 3 \beta_k)) \subseteq H_k$.
+
+(b) By induction on $s \in \mathbb{N}$, there exists $u \in \mathbb{R}$ with $c \le u$, $u + 3 \beta_{k+s} \le c + L$, and $\pi((u, u + 3 \beta_{k+s})) \subseteq \bigcap_{j=0}^{s} H_{k+j}$.
+\end{lemma}
+
+\begin{proof}
+(a) We show first that the orbit slice $\{r \alpha \bmod 1 : 0 \le r < q_k\}$ is $(2 \beta_{k-1})$-dense in $\mathbb{R} \bmod 1$: specifically, for every $s \in \mathbb{R}$ there exist $0 \le r < q_k$ and $m \in \mathbb{Z}$ with $0 \le r \alpha - m - s < \beta_{k-1} + \beta_k < 2 \beta_{k-1}$. Since $\gcd(p_k, q_k) = 1$, there exists $0 \le r < q_k$ whose residue $r p_k \bmod q_k$ lands in the unique slot of width $1/q_k$ immediately above $s + \beta_k$, giving $m \in \mathbb{Z}$ with $s + \beta_k \le r p_k / q_k - m < s + \beta_k + 1/q_k$. Since $|r \alpha - r p_k / q_k| = (r / q_k) \beta_k < \beta_k$ and $1/q_k = \beta_{k-1} + (q_{k-1}/q_k) \beta_k$ (by (7) at $k - 1$; when $k = 1$, $1/q_1 = \alpha + \beta_1/q_1 < \beta_0 + \beta_1$), we get $s < r \alpha - m < s + \beta_{k-1} + 2 \beta_k$. Applying this to $s = c$ locates $t_0 = r \alpha - m \in (c, c + \beta_{k-1} + 2 \beta_k)$. For odd $k$, set $u = t_0 + \beta_k$; then $u > c$, $u + 3 \beta_k < c + \beta_{k-1} + 6 \beta_k < c + 2 \beta_{k-1} < c + L$ (since $a_k \ge 16$), and every $t \in (u, u + 3 \beta_k)$ has $t - t_0 \in (\beta_k, 4 \beta_k) \subset (-\beta_k, \ell_k)$ (as $4^{k+1} + 1 \ge 17 > 4$), so $\pi(t) \in H_k$ by Lemma~3.3. For even $k$, apply the density step to $s = c + 4 \beta_k$ and set $u = t_0 - 4 \beta_k > c$; then $u + 3 \beta_k < c + \beta_{k-1} + 6 \beta_k < c + L$ and $t - t_0 \in (-4 \beta_k, -\beta_k) \subset (-\ell_k, \beta_k)$, so again $\pi(t) \in H_k$ by Lemma~3.3.
+
+(b) The base case $s = 0$ is (a). Given $u$ for $s$, the interval $[u, u + 3 \beta_{k+s}]$ has length $3 \beta_{(k+s+1)-1}$, so applying (a) at scale $k + s + 1$ yields $u' \in [u, u + 3 \beta_{k+s} - 3 \beta_{k+s+1}]$ with $\pi((u', u' + 3 \beta_{k+s+1})) \subseteq H_{k+s+1}$ and $(u', u' + 3 \beta_{k+s+1}) \subseteq (u, u + 3 \beta_{k+s})$, preserving membership in $H_{k+j}$ for all $0 \le j \le s$.
+\end{proof}
+
+\subsection{Three-gap hole decomposition and local tail measure}
+
+The global hole-measure tail bound $\sum_{j \ge M} \mu(H_j) < 1/(6 \cdot 4^{M-1})$ does not by itself guarantee that an open arc $I$ with $|I| \asymp \beta_{M-1}$ retains positive measure after removing $\bigcup_{j \ge M} H_j$, because $\beta_{M-1}$ is vastly smaller than $4^{-M}$. We establish a scale-invariant local relative-density bound via the three-gap structure of the orbit prefix $\{r \alpha \bmod 1 : 0 \le r < q_j\}$ \cite{r10}.
+
+\begin{lemma}[Explicit open-interval decomposition of $H_k$]
+For every $k \ge 1$, the open hole $H_k$ is contained in the union of the $q_k$ projected open intervals $\pi(G_k + r \alpha)$ ($0 \le r < q_k$), where
+\begin{equation}
+G_k = \begin{cases} (-\beta_k - \beta_{k+1}, \ell_k) & \text{if } k \text{ is odd,} \\ (-\ell_k, \beta_k + \beta_{k+1}) & \text{if } k \text{ is even,} \end{cases} \qquad |G_k| = (4^{k+1} + 2) \beta_k + 2 \beta_{k+1}, \tag{28}
+\end{equation}
+
+together with the $q_{k-1}$ longer three-gap bridges of width $\beta_{k-1} + \beta_k$, each covered after subtracting $B_k$ by an interval of length $(4^{k+1} + 3) \beta_k + 2 \beta_{k+1}$; explicitly,
+\begin{equation}
+H_k \subseteq \bigcup_{r=0}^{q_k - 1} \pi(J_k + r \alpha), \qquad |J_k| = (4^{k+1} + 3) \beta_k + 2 \beta_{k+1}, \tag{29}
+\end{equation}
+
+where $J_k = (-2 \beta_k - \beta_{k+1}, \ell_k)$ for odd $k$ and $J_k = (-\ell_k, 2 \beta_k + \beta_{k+1})$ for even $k$.
+\end{lemma}
+
+\begin{proof}
+Assume $k$ is odd (the even case is obtained by negation). Partition $\mathbb{T}$ using the $q_k$ orbit points $x_r = \pi(r \alpha)$ ($0 \le r < q_k$). By the three-gap structure of convergent orbit slices (verified directly from (7) and (19)), in cyclic positive order on $\mathbb{T}$ the successor of $x_r$ is:
+
+\begin{itemize}
+\item $x_{r + q_{k-1}}$ at positive distance $\beta_{k-1}$ when $0 \le r < q_k - q_{k-1}$ (since $q_{k-1} \alpha - p_{k-1} = +\beta_{k-1}$ for even $k - 1$);
+\item $x_{r + q_{k-1} - q_k}$ at positive distance $\beta_{k-1} + \beta_k$ when $q_k - q_{k-1} \le r < q_k$ (since $(q_{k-1} - q_k) \alpha - (p_{k-1} - p_k) = \beta_{k-1} + \beta_k$, and the sum of all $q_k$ positive distances is $(q_k - q_{k-1}) \beta_{k-1} + q_{k-1} (\beta_{k-1} + \beta_k) = q_k \beta_{k-1} + q_{k-1} \beta_k = 1$ by (7) at $k - 1$, noting that at $k = 1$ we have $q_0 = 1$, $q_1 - 1$ gaps of size $\alpha = \beta_0$, and one gap of size $1 - (q_1 - 1) \alpha = \alpha + \beta_1 = \beta_0 + \beta_1$).
+\end{itemize}
+
+On each short gap $\pi([r \alpha, r \alpha + \beta_{k-1}))$, the base arc $\pi([\ell_k, \beta_{k-1} - \beta_k] + r \alpha) \subseteq F_k$ covers everything except $\pi([0, \ell_k) + r \alpha) \subset \pi(J_k + r \alpha)$ and $\pi((\beta_{k-1} - \beta_k, \beta_{k-1}) + r \alpha) = \pi((-\beta_k, 0) + (r + q_{k-1}) \alpha) \subset \pi(J_k + (r + q_{k-1}) \alpha)$. On each long gap $\pi([r \alpha, r \alpha + \beta_{k-1} + \beta_k))$, the same base arc covers everything except $\pi([0, \ell_k) + r \alpha) \subset \pi(J_k + r \alpha)$ and $\pi((\beta_{k-1} - \beta_k, \beta_{k-1} + \beta_k) + r \alpha) = \pi((-2 \beta_k, 0) + (r + q_{k-1} - q_k) \alpha) \subset \pi(J_k + (r + q_{k-1} - q_k) \alpha)$. This proves (29).
+\end{proof}
+
+\begin{lemma}[Local relative-measure bound and positive tail survival on every arc]
+Let $a$ be a rapid partial-quotient sequence.
+
+(a) For every $j \ge 1$ and every open interval $(c, d) \subset \mathbb{R}$ with $\frac{1}{2} \beta_{j-1} \le d - c \le \frac{1}{2}$,
+\begin{equation}
+\mu(\pi((c, d)) \cap H_j) \le \frac{2}{4^j} (d - c). \tag{30}
+\end{equation}
+
+(b) For every $M \ge 1$ and every open interval $(c, d) \subset \mathbb{R}$ with $\frac{1}{2} \beta_{M-1} \le d - c \le \frac{1}{2}$,
+\begin{equation}
+\mu\left(\pi((c, d)) \setminus \bigcup_{j=M}^{\infty} H_j\right) > 0. \tag{31}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+(a) By Lemma~3.5, any index $0 \le r < q_j$ whose gap piece $\pi(J_j + r \alpha)$ meets $\pi((c, d))$ admits an integer $m_r \in \mathbb{Z}$ such that the real translate $t_r = r \alpha - m_r$ lands in the slightly enlarged interval $I' = (c - |J_j|, d + |J_j|)$ (since $d - c + 2 |J_j| < 1$, such $m_r$ is unique). For any two distinct such indices $r_1 \neq r_2$ in $\{0, \ldots, q_j - 1\}$, Lemma~3.1 enforces $|t_{r_1} - t_{r_2}| \ge \beta_{j-1}$. Sorting the finitely many points $\{t_r\}$ in strictly increasing order shows that their cardinality $N_j$ satisfies $(N_j - 1) \beta_{j-1} \le |I'| = (d - c) + 2 |J_j|$, whence
+\begin{equation*}
+N_j \le \frac{d - c}{\beta_{j-1}} + \frac{2 |J_j|}{\beta_{j-1}} + 1.
+\end{equation*}
+
+Because $d - c \ge \frac{1}{2} \beta_{j-1}$, we have $1 \le 2 (d - c) / \beta_{j-1}$, while $|J_j| = (4^{j+1} + 3) \beta_j + 2 \beta_{j+1} < (4^{j+1} + 5) \beta_j < \frac{1}{2} \beta_{j-1}$ gives $2 |J_j| / \beta_{j-1} < 1 \le 2 (d - c) / \beta_{j-1}$, and in fact $N_j \le 4 (d - c) / \beta_{j-1}$. Subadditivity of $\mu$ and $\beta_j / \beta_{j-1} < 1 / a_j \le 1 / 16^{j+1}$ therefore give
+\begin{equation*}
+\mu(\pi((c, d)) \cap H_j) \le N_j |J_j| \le 4 (d - c) \frac{(4^{j+1} + 5) \beta_j}{\beta_{j-1}} < \frac{4 (4^{j+1} + 5)}{16^{j+1}} (d - c) \le \frac{2}{4^j} (d - c),
+\end{equation*}
+
+since $4 (4^{j+1} + 5) = 16 \cdot 4^j + 20 \le 21 \cdot 4^j < 32 \cdot 4^j = 2 \cdot 16^{j+1} / 4^j$ for all $j \ge 1$.
+
+(b) For every $j \ge M$, monotonicity $\beta_{j-1} \le \beta_{M-1}$ guarantees $\frac{1}{2} \beta_{j-1} \le d - c \le \frac{1}{2}$, so (30) applies at every scale $j \ge M$. Summing over $j \ge M$ gives
+\begin{equation*}
+\mu\left(\pi((c, d)) \cap \bigcup_{j=M}^{\infty} H_j\right) \le \sum_{j=M}^{\infty} \frac{2}{4^j} (d - c) = \frac{2}{3 \cdot 4^{M-1}} (d - c) \le \frac{2}{3} (d - c) < d - c = \mu(\pi((c, d))),
+\end{equation*}
+
+yielding (31).
+\end{proof}
+
+\subsection{Orbit-index endpoint spacing and support-core inclusion lemmas}
+
+For each $k \ge 1$, define the finite orbit-index endpoint superset
+\begin{equation}
+\mathcal{E}_k = \left\{t \pi(\alpha) : t \in \mathbb{N}, \, q_k < t < q_{k+1}\right\} \subset \mathbb{T}. \tag{32}
+\end{equation}
+
+\begin{lemma}[Orbit-index membership, disjointness, and uniform spacing of endpoints]
+Let $a$ be a rapid partial-quotient sequence.
+
+(a) For every $k \ge 1$ and every $0 \le r < q_k$, both endpoints of $\pi(B_k + r \alpha)$ belong to $\mathcal{E}_k$, and $F_k \setminus \mathcal{E}_k$ is open in $\mathbb{T}$.
+
+(b) The sets $(\mathcal{E}_k)_{k \ge 1}$ are pairwise disjoint.
+
+(c) For every $M \ge 1$, every pair of distinct indices $1 \le k_1, k_2 < M$ with $k_1 \neq k_2$, and all $u_1, u_2 \in \mathbb{R}$ with $\pi(u_1) \in \mathcal{E}_{k_1}$ and $\pi(u_2) \in \mathcal{E}_{k_2}$, one has $|u_1 - u_2| \ge \beta_{M-1}$.
+\end{lemma}
+
+\begin{proof}
+(a) Write $k = n + 1$ with $n \ge 0$, and let $s = a_{n+1} - 4^{n+2} - 1$, so $2 \le s < a_{n+1}$ by (4). Set
+\begin{equation}
+t_1 = q_n + q_{n+1} + r, \qquad t_2 = q_n + s q_{n+1} + r. \tag{33}
+\end{equation}
+
+Since $q_n \ge 1$ and $0 \le r < q_{n+1}$, we have $q_{n+1} < t_1 < 3 q_{n+1} + q_n \le a_{n+1} q_{n+1} + q_n = q_{n+2}$ and $q_{n+1} < t_2 \le q_n + (s + 1) q_{n+1} - 1 < q_n + a_{n+1} q_{n+1} = q_{n+2}$, so $t_1 \pi(\alpha), t_2 \pi(\alpha) \in \mathcal{E}_k$. When $k = n + 1$ is odd ($n$ even), $q_n \alpha \equiv +\beta_n$ and $q_{n+1} \alpha \equiv -\beta_{n+1} \pmod{1}$, while $\beta_n = a_{n+1} \beta_{n+1} + \beta_{n+2}$ by (21); thus
+\begin{equation*}
+\begin{aligned}
+t_1 \alpha &\equiv \beta_n - \beta_{n+1} + r \alpha = h_k + r \alpha \pmod{1}, \\
+t_2 \alpha &\equiv \beta_n - (a_{n+1} - 4^{n+2} - 1) \beta_{n+1} + r \alpha = \beta_{n+2} + (4^{n+2} + 1) \beta_{n+1} + r \alpha = \ell_k + r \alpha \pmod{1}.
+\end{aligned}
+\end{equation*}
+
+When $k = n + 1$ is even ($n$ odd), $q_n \alpha \equiv -\beta_n$ and $q_{n+1} \alpha \equiv +\beta_{n+1} \pmod{1}$, giving $t_1 \alpha \equiv -h_k + r \alpha$ and $t_2 \alpha \equiv -\ell_k + r \alpha \pmod{1}$. Hence both endpoints of $\pi(B_k + r \alpha)$ belong to $\mathcal{E}_k$. It follows that $F_k \setminus \mathcal{E}_k = \left(\bigcup_{r=0}^{q_k - 1} \pi(\mathrm{int}(B_k) + r \alpha)\right) \setminus \mathcal{E}_k$, an open set minus a finite set, hence open.
+
+(b) If $k_1 \neq k_2$, the strict integer ranges $(q_{k_1}, q_{k_1 + 1})$ and $(q_{k_2}, q_{k_2 + 1})$ are disjoint by monotonicity of $q_k$. Since $\alpha$ is irrational, the map $t \mapsto t \pi(\alpha)$ is injective on $\mathbb{N}$, so $\mathcal{E}_{k_1} \cap \mathcal{E}_{k_2} = \emptyset$.
+
+(c) Take $t_1 \in (q_{k_1}, q_{k_1 + 1})$ and $t_2 \in (q_{k_2}, q_{k_2 + 1})$ with $\pi(u_i) = t_i \pi(\alpha)$. Since $k_1 \neq k_2$, we have $t_1 \neq t_2$, and since $k_1, k_2 \le M - 1$, both $t_1$ and $t_2$ are strictly less than $q_M$, so $0 < |t_1 - t_2| < q_M$. Writing $u_1 - u_2 = (t_1 - t_2) \alpha - m$ for some $m \in \mathbb{Z}$, Lemma~3.1 at scale $M$ gives $|u_1 - u_2| \ge \beta_{M-1}$.
+\end{proof}
+
+\begin{proposition}[At-most-one-extra-hole core lemma and support-core criteria]
+Let $a$ be a rapid partial-quotient sequence.
+
+(a) For every $z_0 \in \mathbb{T}$, every $K_0 \ge 1$, and every $\varepsilon > 0$, there exist an integer $K \ge K_0$, an index $j_* > K$, and a subset $S \subseteq B_{\mathbb{T}}(z_0, \varepsilon)$ with $\mu(S) > 0$ such that for every $z \in S$ and every $k \ge 1$ with $k \neq j_*$, if $z \in H_k$ then $z_0 \in H_k$.
+
+(b) If $k_0 \ge 1$, $B < \sqrt{2}$, and $z_0 \in \mathbb{T}$ satisfies $\sum_{k \in [k_0, N]} k^{-1} \mathbf{1}_{H_k}(z_0) \le B$ for all $N \in \mathbb{N}$, then $z_0 \in C^{\mathrm{harm}}(a, k_0)$.
+
+(c) If $r \ge 1$ and $z_0 \in \mathbb{T}$ satisfies $\sum_{k=1}^{N} \mathbf{1}_{H_k}(z_0) \le r - 1$ for all $N \in \mathbb{N}$, then $z_0 \in C^{\mathrm{cnt}}(a, r)$.
+
+(d) Define the trimmed base interval $B_m^{\circ} = [\ell_m + \beta_m, h_m - \beta_m]$ for odd $m$ and $[-(h_m - \beta_m), -(\ell_m + \beta_m)]$ for even $m$, and set $F_m^{\circ} = \bigcup_{r=0}^{q_m - 1} \pi(B_m^{\circ} + r \alpha) \subseteq \mathrm{int}(F_m)$. Suppose $U \subseteq \mathbb{T}$ is open, $z_0 \in U$, $K \ge 1$, and $z_0 \in F_m^{\circ}$ for all $m \ge K$. Then every closed set $R \subseteq \mathbb{T}$ containing $\{z \in U : \forall m \ge K, \, z \in F_m\}$ satisfies $z_0 \in \mathrm{core}(R)$.
+\end{proposition}
+
+\begin{proof}
+(a) By Lemma~3.7(b), $z_0$ can belong to $\mathcal{E}_k$ for at most one index $k \ge 1$. Choose $K \ge K_0$ strictly greater than any such index, and enlarge $K$ so that $z_0 \notin \mathcal{E}_k$ for all $k \le K$. Then the finite intersection
+\begin{equation*}
+W = B_{\mathbb{T}}(z_0, \varepsilon) \cap \bigcap_{\substack{1 \le k \le K \\ z_0 \in F_k}} (F_k \setminus \mathcal{E}_k)
+\end{equation*}
+
+is an open neighborhood of $z_0$ by Lemma~3.7(a). Lift $z_0 = \pi(u_0)$ and choose $\delta \in (0, 1/4)$ with $\pi((u_0 - \delta, u_0 + \delta)) \subseteq W$. Since $\beta_{M-1} \to 0$ as $M \to \infty$, select $M > K + 1$ with $\beta_{M-1} \le \delta$. Let $I_0 = (u_0 - \frac{1}{2} \beta_{M-1}, u_0 + \frac{1}{2} \beta_{M-1}) \subset (u_0 - \delta, u_0 + \delta)$; its length is $\beta_{M-1}$. Consider the set of indices $j \in \{K + 1, \ldots, M - 1\}$ for which some real $u \in I_0$ has $\pi(u) \in \mathcal{E}_j$. By Lemma~3.7(c), if two distinct such indices $j_1 \neq j_2$ existed with $u_1, u_2 \in I_0$, then $|u_1 - u_2| \ge \beta_{M-1}$, contradicting $|u_1 - u_2| < \beta_{M-1}$. Hence at most one such index exists; set $j_*$ to be that unique index if it exists, or $j_* = K + 1$ otherwise. For every $j \in \{K + 1, \ldots, M - 1\}$ with $j \neq j_*$, the connected open arc $\pi(I_0)$ contains $z_0$ and is disjoint from $\mathcal{E}_j$; therefore if $z_0 \in F_j$, then $\pi(I_0)$ meets the open set $F_j \setminus \mathcal{E}_j$ and misses $\partial F_j \subseteq \mathcal{E}_j$, forcing $\pi(I_0) \subseteq F_j$. Finally, set $S = \pi(I_0) \setminus \bigcup_{j=M}^{\infty} H_j \subseteq W \subseteq B_{\mathbb{T}}(z_0, \varepsilon)$. Since $|I_0| = \beta_{M-1} \in [\frac{1}{2} \beta_{M-1}, \frac{1}{2}]$, Lemma~3.6(b) gives $\mu(S) > 0$. For any $z \in S$ and any $k \ge 1$ with $k \neq j_*$: if $k \le K$, $z \in W$ gives $z_0 \in F_k \Rightarrow z \in F_k$; if $K < k < M$, the preceding connectivity remark gives $z_0 \in F_k \Rightarrow z \in F_k$; and if $k \ge M$, $z \notin H_k$ holds directly. Contrapositively, $z \in H_k$ implies $z_0 \in H_k$.
+
+(b) Given $\varepsilon > 0$, pick $K_0 \ge 1$ with $1/K_0 < \sqrt{2} - B$ and apply (a). Every $z \in S$ gains at most the single term $1/j_* < 1/K_0 < \sqrt{2} - B$ over the sum at $z_0$, so $\sum_{k \in [k_0, N]} k^{-1} \mathbf{1}_{H_k}(z) \le B + 1/j_* \le \sqrt{2}$ for all $N$. Hence $\mu(R \cap B_{\mathbb{T}}(z_0, \varepsilon)) \ge \mu(S) > 0$.
+
+(c) Given $\varepsilon > 0$, apply (a) with $K_0 = 1$. Every $z \in S$ gains at most the single indicator $\mathbf{1}_{H_{j_*}}(z) \le 1$, so $\sum_{k=1}^{N} \mathbf{1}_{H_k}(z) \le (r - 1) + 1 = r$ for all $N$, and again $\mu(R \cap B_{\mathbb{T}}(z_0, \varepsilon)) \ge \mu(S) > 0$.
+
+(d) Given $\varepsilon > 0$, lift $z_0 = \pi(u_0)$ and pick $\delta \in (0, 1/4)$ with $\pi((u_0 - \delta, u_0 + \delta)) \subseteq U \cap B_{\mathbb{T}}(z_0, \varepsilon)$. Choose $M > K$ with $\beta_M \le \delta$, and set $I = (u_0 - \frac{1}{2} \beta_M, u_0 + \frac{1}{2} \beta_M)$ of length $\beta_M = \beta_{(M+1)-1}$. For every $m \in \{K, \ldots, M\}$, the assumption $z_0 \in F_m^{\circ}$ keeps $z_0$ at margin at least $\beta_m \ge \beta_M > \frac{1}{2} \beta_M$ inside $F_m$, so $\pi(I) \subseteq F_m$. Applying Lemma~3.6(b) at scale $M + 1$ shows that $S = \pi(I) \setminus \bigcup_{m=M+1}^{\infty} H_m$ has $\mu(S) > 0$, while every $z \in S$ lies in $U \cap B_{\mathbb{T}}(z_0, \varepsilon)$ and in $F_m$ for all $m \ge K$, hence in $R \cap B_{\mathbb{T}}(z_0, \varepsilon)$.
+\end{proof}
+
+\section{One-Step Predecessor Dynamics and Prefix Cell Equidistribution}
+
+\subsection{Forward and backward one-step predecessor lemmas}
+
+The next two lemmas quantify how long an orbit starting in $F_m \cap F_{m-1}$ is trapped inside $F_m$ (and likewise $F_m^{\circ}$).
+
+\begin{lemma}[Forward one-step trapping and hole predecessor]
+Let $a$ be a rapid partial-quotient sequence, let $m \ge 2$, and let $0 \le i \le 4^m q_{m-1}$.
+
+(a) If $x \in F_{m-1}$, then $x \in F_m$ implies $x + i \pi(\alpha) \in F_m$, and $x \in F_m^{\circ}$ implies $x + i \pi(\alpha) \in F_m^{\circ}$.
+
+(b) Contrapositively, for every $x \in \mathbb{T}$, if $x + i \pi(\alpha) \in H_m$ then $x \in H_m$ or $x \in H_{m-1}$.
+\end{lemma}
+
+\begin{proof}
+Part (b) follows immediately from the first statement of (a). For (a), note first that $4^m < 4^m + 4 < a_{m-1}$ implies $i \le 4^m q_{m-1} < a_{m-1} q_{m-1} \le q_m$. Write $x = \pi(u + r \alpha)$ with $0 \le r < q_m$ and $u \in B_m$ (respectively $u \in B_m^{\circ}$). If $r + i < q_m$, then $x + i \pi(\alpha) = \pi(u + (r + i) \alpha)$ belongs directly to $F_m$ (respectively $F_m^{\circ}$) with the same offset $u$.
+
+Suppose therefore that $r + i \ge q_m$, so $s = q_m - r$ satisfies $1 \le s \le i \le 4^m q_{m-1}$. Using $q_m \alpha \equiv (-1)^m \beta_m \pmod{1}$, we have
+\begin{equation}
+x + i \pi(\alpha) = \pi\left((u + (-1)^m \beta_m) + (r + i - q_m) \alpha\right), \qquad 0 \le r + i - q_m < q_m. \tag{34}
+\end{equation}
+
+When $m$ is odd, $(-1)^m \beta_m = -\beta_m$, so $u - \beta_m$ automatically satisfies the upper bound $u - \beta_m < h_m$ (and $u - \beta_m < h_m - \beta_m$ if $u \in B_m^{\circ}$); it can fail the lower bound only if $u \in [\ell_m, \ell_m + 2 \beta_m)$. Symmetrically, when $m$ is even, $u + \beta_m$ can fail the upper bound only if $u \in (-(\ell_m + 2 \beta_m), -\ell_m]$. We show that this bad strip is incompatible with $x \in F_{m-1}$.
+
+Write $s = d q_{m-1} + t$ with $0 \le t < q_{m-1}$, and define $(c, r_1) = (d, 0)$ if $t = 0$ and $(c, r_1) = (d + 1, q_{m-1} - t)$ if $t > 0$. Then $0 \le r_1 < q_{m-1}$, $1 \le c \le 4^m + 1$ (if $t > 0$ then $d < 4^m$ because $s \le 4^m q_{m-1}$), and $r = q_m - c q_{m-1} + r_1$. Substituting $q_m \alpha \equiv (-1)^m \beta_m$ and $q_{m-1} \alpha \equiv (-1)^{m-1} \beta_{m-1} = -(-1)^m \beta_{m-1} \pmod{1}$ gives
+\begin{equation}
+x = \pi(w + r_1 \alpha), \qquad w = u + (-1)^m (\beta_m + c \beta_{m-1}). \tag{35}
+\end{equation}
+
+When $m$ is odd ($m - 1$ even), $u \in [\ell_m, \ell_m + 2 \beta_m)$ gives $u > 0$ and $u < \beta_{m-1}$ (since $\ell_m + 2 \beta_m = \beta_{m+1} + (4^{m+1} + 3) \beta_m < a_m \beta_m < \beta_{m-1}$), so $w = u - \beta_m - c \beta_{m-1}$ satisfies
+\begin{equation*}
+w < \beta_{m-1} - \beta_m - \beta_{m-1} = -\beta_m < \beta_{m-1}, \qquad w > -\beta_m - (4^m + 1) \beta_{m-1} = -\ell_{m-1}.
+\end{equation*}
+
+Thus $w \in (-\ell_{m-1}, \beta_{m-1})$, and Lemma~3.3 at the even scale $m - 1$ implies $x = \pi(w + r_1 \alpha) \in H_{m-1}$, contradicting $x \in F_{m-1}$. When $m$ is even ($m - 1$ odd), the exact reflection places $w \in (-\beta_{m-1}, \ell_{m-1})$ and again forces $x \in H_{m-1}$, a contradiction.
+\end{proof}
+
+\begin{lemma}[Backward one-step trapping and hole predecessor]
+Let $a$ be a rapid partial-quotient sequence, let $m \ge 2$, and let $0 \le i < q_{m-1}$.
+
+(a) If $y \in F_{m-1}$, then $y \in F_m$ implies $y - i \pi(\alpha) \in F_m$, and $y \in F_m^{\circ}$ implies $y - i \pi(\alpha) \in F_m^{\circ}$.
+
+(b) Contrapositively, for every $y \in \mathbb{T}$, if $y - i \pi(\alpha) \in H_m$ then $y \in H_m$ or $y \in H_{m-1}$.
+\end{lemma}
+
+\begin{proof}
+Note $i < q_{m-1} < q_m$, and write $y = \pi(u + r \alpha)$ with $0 \le r < q_m$ and $u \in B_m$ (respectively $B_m^{\circ}$). If $r \ge i$, then $y - i \pi(\alpha) = \pi(u + (r - i) \alpha)$ keeps the identical offset $u$. If $r < i$, then $0 \le r < q_{m-1}$ already lies in the scale-$(m-1)$ index range, and
+\begin{equation*}
+y - i \pi(\alpha) = \pi\left((u - (-1)^m \beta_m) + (r + q_m - i) \alpha\right), \qquad 0 \le r + q_m - i < q_m.
+\end{equation*}
+
+For odd $m$, the shifted offset $u + \beta_m$ can exit $B_m$ (or $B_m^{\circ}$) only if $u \in (h_m - 2 \beta_m, h_m] = (\beta_{m-1} - 3 \beta_m, \beta_{m-1} - \beta_m]$. Since $m - 1$ is even and $0 \le r < q_{m-1}$, we have $u \in (0, \beta_{m-1}) \subset (-\ell_{m-1}, \beta_{m-1})$, so Lemma~3.3 at scale $m - 1$ yields $y = \pi(u + r \alpha) \in H_{m-1}$, contradicting $y \in F_{m-1}$. For even $m$, symmetrically $u \in [-(\beta_{m-1} - \beta_m), -(\beta_{m-1} - 3 \beta_m)) \subset (-\beta_{m-1}, \ell_{m-1})$ forces $y \in H_{m-1}$, again a contradiction.
+\end{proof}
+
+\subsection{Unified prefix Boolean-combination cell partition and equidistribution}
+
+All three families (11) require sharp equidistribution on $q_k$-step blocks of arbitrary Boolean combinations of the prefix holes $H_1, \ldots, H_{k-1}$. Counting the constituent arcs across all levels $1 \le m < k$ avoids any exponential growth in $k$:
+
+\begin{lemma}[Prefix Boolean-combination equidistribution]
+Let $a$ be a rapid partial-quotient sequence, let $k \ge 1$, and let $\Phi : (\mathbb{N} \to \{\mathrm{false}, \mathrm{true}\}) \to \{\mathrm{false}, \mathrm{true}\}$ depend only on the coordinates $m \in \{1, \ldots, k - 1\}$. Set $E = \{z \in \mathbb{T} : \Phi(m \mapsto \mathbf{1}_{H_m}(z)) = \mathrm{true}\}$. Then $E$ is Borel measurable and there exists an open subset $U \subseteq E$ with $\mu(U) = \mu(E)$ such that for every $w \in \mathbb{T}$,
+\begin{equation}
+\left|\sum_{i=0}^{q_k - 1} \mathbf{1}_U(w + i \pi(\alpha)) - q_k \mu(E)\right| \le 30 q_{k-1}, \qquad \left|\sum_{i=0}^{q_k - 1} \mathbf{1}_E(w + i \pi(\alpha)) - q_k \mu(E)\right| \le 36 q_{k-1}. \tag{36}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For each $1 \le m < k$, the compact set $F_m$ is the union of $q_m$ compact arcs $\pi(B_m + r \alpha)$ ($0 \le r < q_m$); taking the unique canonical representatives in $[0, 1)$ of the $2 q_m$ endpoints of these arcs, together with $0$ and $1$, produces a finite set $P \subset [0, 1]$ of cardinality
+\begin{equation}
+|P| \le 2 + \sum_{m=1}^{k-1} 2 q_m. \tag{37}
+\end{equation}
+
+Using $q_{m+1} \ge 16 q_m$, a telescoping induction gives $\sum_{m=1}^{k-1} q_m \le \frac{16}{15} q_{k-1}$ (and $0$ when $k = 1$), so $|P| \le 2 + 3 q_{k-1} \le 5 q_{k-1}$ and the sorted partition $0 = e_0 < e_1 < \ldots < e_N = 1$ formed by $P$ splits $[0, 1)$ into $N = |P| - 1 \le 5 q_{k-1}$ pairwise disjoint cells $[e_s, e_{s+1})$ with open interiors $I_s = (e_s, e_{s+1})$ ($0 \le s < N$).
+
+For every $0 \le s < N$ and every $1 \le m < k$, the connected open arc $\pi(I_s)$ contains no endpoint of $F_m$, so either $\pi(I_s) \subseteq F_m$ or $\pi(I_s) \subseteq H_m$. Hence the truth value of $z \in H_m$ is constant across all $z \in \pi(I_s)$ simultaneously for all $1 \le m < k$, so either $\pi(I_s) \subseteq E$ or $\pi(I_s) \cap E = \emptyset$. Let $\mathcal{S} = \{0 \le s < N : \pi((e_s + e_{s+1})/2) \in E\}$ and define the open set $U = \bigsqcup_{s \in \mathcal{S}} \pi(I_s) \subseteq E$. Then $E \setminus U$ is contained in the finite set $\pi(P)$ (of size at most $5 q_{k-1}$ and Haar measure $0$), so $E$ is measurable, $\mu(U) = \mu(E) = \sum_{s \in \mathcal{S}} (e_{s+1} - e_s)$, and $|\mathcal{S}| \le N \le 5 q_{k-1}$.
+
+Compare $U$ with the half-open union $\widetilde{U} = \bigsqcup_{s \in \mathcal{S}} \pi([e_s, e_{s+1}))$. Since $\gcd(p_k, q_k) = 1$ and $|q_k \alpha - p_k| = \beta_k < 1/q_{k+1} < 1/q_k$, summing Lemma~2.3(a) over $s \in \mathcal{S}$ gives $|\sum_{i=0}^{q_k - 1} \mathbf{1}_{\widetilde{U}}(w + i \pi(\alpha)) - q_k \mu(E)| \le 4 |\mathcal{S}| \le 20 q_{k-1}$. Moreover, by irrationality of $\alpha$, the $q_k$ orbit points $w + i \pi(\alpha)$ ($0 \le i < q_k$) are pairwise distinct, so they can hit any finite subset of $\pi(P)$ at most $|P| \le 5 q_{k-1}$ times (giving $\le 20 q_{k-1} + 5 q_{k-1} \le 30 q_{k-1}$ for $U$ and $\le 30 q_{k-1} + 5 q_{k-1} \le 36 q_{k-1}$ for $E$). This proves (36).
+\end{proof}
+
+We pair Lemma~4.3 with a discrete scale selector: since $4^{K+1} q_K$ grows strictly to $\infty$, for every $K \ge 1$ and every $M \ge 4^{K+1} q_K$ there exists a unique $k \ge K$ such that
+\begin{equation}
+4^{k+1} q_k \le M < 4^{k+2} q_{k+1}. \tag{38}
+\end{equation}
+
+Along any such $M$, combining (36) with Lemma~2.3(b) produces a prefix discrepancy of at most $36 q_{k-1} / q_k + q_k / M \le 36 / a_{k-1} + 4^{-(k+1)} \le 37 \cdot 4^{-k}$, which vanishes geometrically in $k$.
+
+\section{Proofs of the Extremal and Gapped Spectrum Theorems}
+
+\subsection{Proof of Theorem~1.3: the harmonic-weighted two-point spectrum}
+
+\begin{proof}[Proof of Theorem~1.3]
+Fix a rapid partial-quotient sequence $a$ and an integer $k_0 \ge 1$, write $\alpha = \alpha_a$, and let
+\begin{equation}
+R^{\mathrm{int}}_{k_0} = \bigcap_{k=k_0}^{\infty} F_k, \qquad R^{\mathrm{harm}}_{k_0} = \left\{z \in \mathbb{T} : \forall N \in \mathbb{N}, \, \sum_{k \in [k_0, N]} \frac{1}{k} \mathbf{1}_{H_k}(z) \le \sqrt{2}\right\}, \tag{39}
+\end{equation}
+
+so $C^{\mathrm{int}}(a, k_0) = \mathrm{core}(R^{\mathrm{int}}_{k_0})$ and $C = C^{\mathrm{harm}}(a, k_0) = \mathrm{core}(R^{\mathrm{harm}}_{k_0})$.
+
+\emph{Step 1: Topological closure, fat Cantor structure, and measure bounds.} The set $R^{\mathrm{int}}_{k_0}$ is closed as an intersection of closed sets $F_k$. The set $R^{\mathrm{harm}}_{k_0}$ is also closed: if $z \notin R^{\mathrm{harm}}_{k_0}$, then $\sum_{k \in A} 1/k > \sqrt{2}$ for the finite subset $A = \{k \in [k_0, N] : z \in H_k\}$ at some $N$; then $\bigcap_{k \in A} H_k$ is an open neighborhood of $z$ disjoint from $R^{\mathrm{harm}}_{k_0}$.
+
+By (26) in Lemma~3.2, $\mu(\mathbb{T} \setminus R^{\mathrm{int}}_{k_0}) = \mu(\bigcup_{k=k_0}^{\infty} H_k) \le \sum_{k=k_0}^{\infty} \mu(H_k) < 1/(6 \cdot 4^{k_0 - 1})$, while $\mu(\mathbb{T} \setminus R^{\mathrm{int}}_{k_0}) \ge \mu(H_{k_0}) > 0$, so
+\begin{equation}
+1 - \frac{1}{6 \cdot 4^{k_0 - 1}} < \mu(R^{\mathrm{int}}_{k_0}) < 1. \tag{40}
+\end{equation}
+
+Every $z \in R^{\mathrm{int}}_{k_0 + 1}$ can belong at most to the single hole $H_{k_0}$ among $(H_k)_{k \ge k_0}$, contributing at most $1/k_0 \le 1 < \sqrt{2}$, so $R^{\mathrm{int}}_{k_0 + 1} \subseteq R^{\mathrm{harm}}_{k_0}$ and (40) at $k_0 + 1$ implies $\mu(R^{\mathrm{harm}}_{k_0}) > 1 - 1/(6 \cdot 4^{k_0})$. On the other hand, divergence of the harmonic series supplies for every $m_0 \ge k_0$ an integer $s \ge 0$ such that $\sum_{k=m_0}^{m_0 + s} 1/k > \sqrt{2}$ (grouping dyadic blocks of length $2^b$, each of sum $\ge 1/2$). By Lemma~3.4(b), every real interval $[c, c + L]$ with $L \ge 3 \beta_{m_0 - 1}$ contains a non-degenerate open subinterval $(u, u + 3 \beta_{m_0 + s})$ whose projection lies in $\bigcap_{j=0}^{s} H_{m_0 + j}$ and is therefore disjoint from $R^{\mathrm{harm}}_{k_0}$. Applying this first with $m_0 = k_0$, $c = 0$, $L = 1$ (since $3 \beta_{k_0 - 1} \le 3 \beta_0 < 3/16 < 1$) gives $\mu(R^{\mathrm{harm}}_{k_0}) < 1$; applying it inside any ball $B_{\mathbb{T}}(z, \delta)$ with $m_0 \ge k_0$ chosen so large that $3 \beta_{m_0 - 1} \le \delta$ shows $\mathrm{int}(R^{\mathrm{harm}}_{k_0}) = \emptyset$. By Lemma~2.1, $C = \mathrm{core}(R^{\mathrm{harm}}_{k_0})$ is a fat Cantor set with $\mu(C) = \mu(R^{\mathrm{harm}}_{k_0}) \in (1 - 1/(6 \cdot 4^{k_0}), 1)$, proving (a). (Taking $s = 0$ in the same argument establishes that $C^{\mathrm{int}}(a, k_0)$ is a fat Cantor set with $\mu(C^{\mathrm{int}}(a, k_0)) \in (1 - 1/(6 \cdot 4^{k_0 - 1}), 1)$.)
+
+\emph{Step 2: First Borel--Cantelli lemma for $(H_k)_{k \ge 1}$.} Define the finite-hit set
+\begin{equation}
+\mathcal{F} = \left\{z \in \mathbb{T} : \exists K \ge 1, \, \forall k \ge K, \, z \notin H_k\right\} = \bigcup_{K=1}^{\infty} \bigcap_{k=K}^{\infty} F_k. \tag{41}
+\end{equation}
+
+For every $K \ge 1$, $\mathbb{T} \setminus \mathcal{F} \subseteq \bigcup_{k=K}^{\infty} H_k$, so $\mu(\mathbb{T} \setminus \mathcal{F}) \le 1/(6 \cdot 4^{K-1})$ by (26). Letting $K \to \infty$ gives $\mu(\mathbb{T} \setminus \mathcal{F}) = 0$.
+
+\emph{Step 3: Divergent basepoint harmonic sum implies identically zero averages.} Suppose $x \in \mathbb{T}$ has unbounded harmonic partial sums $S_N(x) = \sum_{k \in [k_0, N]} k^{-1} \mathbf{1}_{H_k}(x)$. Fix any step $i \in \mathbb{N}$ and set $y = x + i \pi(\alpha)$; we prove $y \notin C$. Since $C \subseteq R^{\mathrm{harm}}_{k_0}$, assume for contradiction that $S_N(y) \le \sqrt{2}$ for all $N$. Choose $M_0 \ge \max(k_0, 2)$ so large that $i < q_{M_0 - 1}$. For every $m \ge M_0$ and every $N \ge m$, if $x = y - i \pi(\alpha) \in H_m$, then $i < q_{M_0 - 1} \le q_{m-1}$, so Lemma~4.2(b) implies $y \in H_m$ or $y \in H_{m-1}$. Therefore
+\begin{equation}
+\frac{1}{m} \mathbf{1}_{H_m}(x) \le \frac{1}{m} \mathbf{1}_{H_m}(y) + \frac{1}{m - 1} \mathbf{1}_{H_{m-1}}(y) \qquad (m \ge M_0). \tag{42}
+\end{equation}
+
+Summing (42) over $m \in [M_0, N]$ yields, for all $N \ge M_0$,
+\begin{equation*}
+S_N(x) \le S_{M_0 - 1}(x) + 2 S_N(y) + \frac{1}{M_0 - 1} \le S_{M_0 - 1}(x) + 2 \sqrt{2} + 1,
+\end{equation*}
+
+contradicting the unboundedness of $S_N(x)$. Hence $x + i \pi(\alpha) \notin C$ for all $i \ge 0$, and $A_{n+1}(\alpha, C; x) = 0$ for every $n \ge 0$.
+
+\emph{Step 4: Convergent basepoint harmonic sum implies full-sequence convergence to $\mu(C)$.} Suppose $x \in \mathbb{T}$ has bounded harmonic partial sums, so the non-negative series $\sum_{k=k_0}^{\infty} w_k(x)$ with $w_k(x) = k^{-1} \mathbf{1}_{H_k}(x)$ converges. By Proposition~1.1(a) and compactness of $C$, every subsequential limit of $A_{n+1}(\alpha, C; x)$ is at most $\mu(C)$, so $\limsup_{n \to \infty} A_{n+1}(\alpha, C; x) \le \mu(C)$ (equivalently, for every $\varepsilon > 0$, $A_{n+1}(\alpha, C; x) < \mu(C) + \varepsilon$ for all sufficiently large $n$).
+
+For the matching lower bound, fix $\varepsilon > 0$. Consider the increasing sequence of tightened sublevel sets
+\begin{equation}
+D_j = \left\{z \in \mathbb{T} : \forall N \in \mathbb{N}, \, \sum_{k \in [k_0, N]} \frac{1}{k} \mathbf{1}_{H_k}(z) \le \sqrt{2} - \frac{1}{j + 1}\right\} \subseteq R^{\mathrm{harm}}_{k_0} \qquad (j \in \mathbb{N}). \tag{43}
+\end{equation}
+
+Take any $z \in R^{\mathrm{harm}}_{k_0} \cap \mathcal{F}$. By (41) there exists $K \ge k_0$ such that $z \notin H_k$ for all $k > K$, so every partial sum $S_N(z)$ for $N \ge K$ equals the finite sum $S_K(z) = \sum_{k \in [k_0, K], \, z \in H_k} 1/k \in \mathbb{Q}$. Since $\sqrt{2}$ is irrational and $S_K(z) \le \sqrt{2}$, strict inequality $S_K(z) < \sqrt{2}$ holds; choosing $j \in \mathbb{N}$ with $1/(j + 1) < \sqrt{2} - S_K(z)$ places $z \in D_j$. Thus $R^{\mathrm{harm}}_{k_0} \subseteq \left(\bigcup_{j=0}^{\infty} D_j\right) \cup (\mathbb{T} \setminus \mathcal{F})$. Since $\mu(\mathbb{T} \setminus \mathcal{F}) = 0$ by Step 2 and each $D_j$ is closed, continuity of $\mu$ from below gives $\lim_{j \to \infty} \mu(D_j) = \mu(R^{\mathrm{harm}}_{k_0}) = \mu(C)$. Fix $j_0$ with $\mu(D_{j_0}) > \mu(C) - \varepsilon / 2$, and set $\eta = 1/(j_0 + 1) > 0$.
+
+By convergence of $\sum_{k=k_0}^{\infty} w_k(x)$, choose $K_t$ such that $\sum_{k=K_t}^{\infty} w_k(x) < \eta / 8$, and set
+\begin{equation*}
+K_1 = \max\left(k_0 + 1, \, K_t, \, \lceil 8 / \eta \rceil + 1, \, \lceil 64 / \varepsilon \rceil + 1\right).
+\end{equation*}
+
+Let $n \ge 4^{K_1 + 1} q_{K_1}$, put $M = n + 1$, and select the unique scale $k \ge K_1$ satisfying (38). Consider the prefix event
+\begin{equation*}
+E_k = \left\{z \in \mathbb{T} : \sum_{m=k_0}^{k-1} \frac{1}{m} \mathbf{1}_{H_m}(z) \le \sqrt{2} - \eta\right\}.
+\end{equation*}
+
+Clearly $D_{j_0} \subseteq E_k$, so $\mu(E_k) \ge \mu(D_{j_0}) > \mu(C) - \varepsilon / 2$. Apply Lemma~4.3 to $E_k$ to obtain an open set $U_k \subseteq E_k$ with $\mu(U_k) = \mu(E_k)$ and $q_k$-block discrepancy at most $30 q_{k-1}$. We claim that for every $0 \le i < M$,
+\begin{equation}
+x + i \pi(\alpha) \in U_k \implies x + i \pi(\alpha) \in C. \tag{44}
+\end{equation}
+
+Indeed, let $y = x + i \pi(\alpha) \in U_k \subseteq E_k$. For every $m \ge k + 2$, we have $i < M < 4^{k+2} q_{k+1} \le 4^m q_{m-1}$, so if $y \in H_m$ then Lemma~4.1(b) implies $x \in H_m$ or $x \in H_{m-1}$, whence $m^{-1} \mathbf{1}_{H_m}(y) \le w_m(x) + w_{m-1}(x)$ (since $1/m \le 1/(m-1)$ and $m - 1 \ge k + 1 > k_0$). Therefore, for every $N \in \mathbb{N}$,
+\begin{equation}
+\begin{aligned}
+\sum_{m \in [k, N]} \frac{1}{m} \mathbf{1}_{H_m}(y) &\le \frac{1}{k} + \frac{1}{k + 1} + \sum_{m \in [k + 2, N]} \left(w_m(x) + w_{m-1}(x)\right) \\
+&\le \frac{2}{k} + 2 \sum_{m=K_1}^{\infty} w_m(x) < \frac{\eta}{4} + \frac{\eta}{4} = \frac{\eta}{2},
+\end{aligned} \tag{45}
+\end{equation}
+
+since $k > 8 / \eta$ and $K_1 \ge K_t$. Combining (45) with the prefix bound $\sum_{m=k_0}^{k-1} m^{-1} \mathbf{1}_{H_m}(y) \le \sqrt{2} - \eta$ gives $\sum_{m \in [k_0, N]} m^{-1} \mathbf{1}_{H_m}(y) \le \sqrt{2} - \eta / 2$ for every $N \in \mathbb{N}$. Since $\sqrt{2} - \eta / 2 < \sqrt{2}$, Proposition~3.8(b) places $y \in C$, proving (44).
+
+Applying (44) and Lemma~2.3(b) with $q = q_k$ and $E = 30 q_{k-1}$ yields
+\begin{equation*}
+A_M(\alpha, C; x) \ge A_M(\alpha, U_k; x) \ge \mu(E_k) - \frac{30 q_{k-1}}{q_k} - \frac{q_k}{M} > \mu(C) - \frac{\varepsilon}{2} - \frac{30}{a_{k-1}} - \frac{1}{4^{k+1}}.
+\end{equation*}
+
+Since $k \ge K_1 > 64 / \varepsilon$, both $a_{k-1} \ge 16^k > 120 / \varepsilon$ and $4^{k+1} > 4 / \varepsilon$ hold (indeed $30 / 16^k + 1 / 4^{k+1} < 32 / k < \varepsilon / 2$), giving the lower bound $A_{n+1}(\alpha, C; x) > \mu(C) - \varepsilon$ for every $n \ge 4^{K_1 + 1} q_{K_1}$. Thus $\lim_{n \to \infty} A_{n+1}(\alpha, C; x) = \mu(C)$.
+
+\emph{Step 5: Measure and density of the two basins, and spectrum equality.} Together Steps 3 and 4 establish (c). Every $x \in \mathcal{F}$ has only finitely many nonzero terms $w_k(x)$, hence belongs to the full-frequency basin $\mathcal{G}_\mu = \{x : A_{n+1}(\alpha, C; x) \to \mu(C)\}$; since $\mu(\mathbb{T} \setminus \mathcal{F}) = 0$, we obtain $\mu(\mathcal{G}_\mu) = 1$, and because $\mu(C) > 0$ forces the zero-frequency basin $\mathcal{G}_0 = \{x : A_{n+1}(\alpha, C; x) \to 0\}$ to be contained in $\mathbb{T} \setminus \mathcal{F}$, we obtain $\mu(\mathcal{G}_0) = 0$. In particular $\mathcal{G}_\mu \neq \emptyset$, so $\mu(C) \in \mathcal{B}_\alpha(C)$, and Proposition~1.1(b) immediately gives $\mathcal{B}_\alpha(C) = \{0, \mu(C)\}$, proving (b).
+
+To prove that $\mathcal{G}_0$ is dense in $\mathbb{T}$, take any $z_0 = \pi(x_0) \in \mathbb{T}$ and any $\varepsilon > 0$. Set $\delta = \min(\varepsilon / 2, 1/4) > 0$. By recursive application of Lemma~3.4(b), we construct nested compact intervals $[u_0, v_0] \supseteq [u_1, v_1] \supseteq \ldots$ inside $[x_0, x_0 + \delta]$ along an increasing sequence of scale blocks $[m_j, m_j + s_j]$ ($k_0 \le m_0 \le m_0 + s_0 < m_1 \le \ldots$) such that for each $j \ge 0$: (i) $v_j - u_j = 3 \beta_{m_j + s_j}$, (ii) $\sum_{k=m_j}^{m_j + s_j} 1/k \ge 1$, and (iii) $\pi([u_j, v_j]) \subseteq \bigcap_{k=m_j}^{m_j + s_j} H_k$ (shrinking each open interval $(u, u + 3 \beta_{m_j + s_j})$ from Lemma~3.4(b) slightly to a closed middle subinterval of length $3 \beta_{m_{j+1} - 1}$ with $m_{j+1} = m_j + s_j + 2$, since $3 \beta_{m_j + s_j + 1} < \beta_{m_j + s_j}$). Any point $u_* \in \bigcap_{j=0}^{\infty} [u_j, v_j]$ gives $x = \pi(u_*) \in B_{\mathbb{T}}(z_0, \varepsilon)$ lying in $H_k$ for all $k \in \bigsqcup_{j=0}^{\infty} [m_j, m_j + s_j]$, so $S_{m_J + s_J}(x) \ge J + 1 \to \infty$ as $J \to \infty$, and Step 3 implies $x \in \mathcal{G}_0$. This proves (d) and completes the proof of Theorem~1.3.
+\end{proof}
+
+\subsection{Unified nested-window mixing orbits and proof of Theorem~1.4}
+
+To construct orbits achieving prescribed intermediate frequencies $\lambda \in (0, 1]$ simultaneously for both Theorem~1.4 and Theorem~1.5, we build a single point $x \in \mathbb{T}$ passing through a nested cascade of odd-scale landing windows. For each odd integer $k \ge 3$, define the compact real target window
+\begin{equation}
+W_k = \left[-(\beta_k - 4 \beta_{k+1}), \, -\left(\beta_{k+2} + (4^{k+2} + 4) \beta_{k+1}\right)\right] \subset (-\beta_k, 0). \tag{46}
+\end{equation}
+
+Using $\beta_k = a_{k+1} \beta_{k+1} + \beta_{k+2}$ and $a_{k+1} \ge 16^{k+2} > 4^{k+2} + 12$, the window $W_k$ has length $|W_k| = (a_{k+1} - 4^{k+2} - 8) \beta_{k+1} > 4 \beta_{k+1} > 0$. Moreover, since $k + 1$ is even, $B_{k+1}^{\circ} = [-(\beta_k - 2 \beta_{k+1}), -(\beta_{k+2} + (4^{k+2} + 2) \beta_{k+1})]$, so every $u \in W_k$ satisfies both $u \in B_{k+1}^{\circ}$ and $u - \beta_{k+1} \in B_{k+1}^{\circ}$ with at least one full $\beta_{k+1}$ to spare on both sides.
+
+\begin{theorem}[Unified nested-window mixing-orbit theorem]
+Let $a$ be a rapid partial-quotient sequence, let $K_0 \in \mathbb{N}$, and let $\lambda \in (0, 1]$. There exist a point $x \in \mathbb{T}$ and sequences $(k_j)$, $(M_j)$, $(t_{1, j})$, $(S_j)$, $(t_{2, j})$ in $\mathbb{N}$ such that $(k_j)$ and $(M_j)$ are strictly increasing, for every $j \ge 0$ one has $k_j > K_0$, $M_j \ge 1$, and $t_{1, j} + S_j \le t_{2, j} \le M_j$, with the asymptotic proportions
+\begin{equation}
+\begin{aligned}
+&\lim_{j \to \infty} \frac{t_{1, j}}{M_j} = 0, \qquad \lim_{j \to \infty} \frac{S_j}{M_j} = 1 - \lambda, \qquad \lim_{j \to \infty} \frac{t_{2, j} - (t_{1, j} + S_j)}{M_j} = 0, \\
+&\lim_{j \to \infty} \frac{M_j - t_{2, j}}{M_j} = \lambda, \qquad \lim_{j \to \infty} \frac{q_{k_j}}{M_j} = 0,
+\end{aligned} \tag{47}
+\end{equation}
+
+and at every stage $j \ge 0$:
+
+(a) (Hole phase) For every $i \in [t_{1, j}, t_{1, j} + S_j)$, $x + i \pi(\alpha) \in H_{k_j}$ and $x + i \pi(\alpha) \in F_m^{\circ}$ for all $m \ge k_j + 1$.
+
+(b) (Thick phase) For every $i \in [t_{2, j}, M_j)$, $x + i \pi(\alpha) \in F_m^{\circ}$ for all $m \ge k_j$.
+\end{theorem}
+
+\begin{proof}
+Set $B_{\mathrm{need}} = 3$ if $\lambda = 1$ and $B_{\mathrm{need}} = \lceil \max(9 / \lambda, \, 4 / (1 - \lambda) + 4) \rceil + 3$ if $\lambda < 1$, let $k_{\mathrm{start}} = 2 \max(K_0, B_{\mathrm{need}}) + 3$, and define the consecutive odd scales $k_j = k_{\mathrm{start}} + 2 j \ge 3$ ($j \ge 0$). Put $I_{\mathrm{base}}(k) = (4^{k+1} + 5) q_k$.
+
+\emph{Step 1: Nested compact interval construction of $x$.} For any odd $k \ge 1$ and any $s \in \mathbb{R}$, using $\gcd(p_k, q_k) = 1$ as in Lemma~3.4 locates $0 \le r < q_k$ and $m \in \mathbb{Z}$ with $s < r \alpha - m < s + \beta_{k-1} + 3 \beta_k$. Applying this at scale $k_{j+1} = k_j + 2$ shows that any compact interval $J_j = [c_j, d_j]$ of length $|W_{k_j}| > 4 \beta_{k_j + 1} = 4 \beta_{k_{j+1} - 1}$ contains a subinterval $J_{j+1} = [c_{j+1}, d_{j+1}] \subseteq J_j$ of length $|W_{k_{j+1}}| < \beta_{k_{j+1}}$ that is congruent modulo $1$ to $W_{k_{j+1}} - (I_{\mathrm{base}}(k_{j+1}) - r_{j+1}) \alpha$ for some $0 \le r_{j+1} < q_{k_{j+1}}$. Initializing $J_0 = W_{k_0} - I_{\mathrm{base}}(k_0) \alpha$ ($r_0 = 0$) and iterating constructs nested compact intervals $J_0 \supseteq J_1 \supseteq \ldots$ and residues $0 \le r_j < q_{k_j}$. Choose $x_0 \in \bigcap_{j=0}^{\infty} J_j$, set $x = \pi(x_0)$, and define the pivot times $i_0(j) = I_{\mathrm{base}}(k_j) - r_j$. For every $j \ge 0$,
+\begin{equation}
+(4^{k_j + 1} + 4) q_{k_j} < i_0(j) \le (4^{k_j + 1} + 5) q_{k_j} < q_{k_j + 1}, \tag{48}
+\end{equation}
+
+and there exists $u_j \in W_{k_j}$ such that $x + i_0(j) \pi(\alpha) = \pi(u_j)$.
+
+\emph{Step 2: All-tail propagation via three-rung buffer and predecessor lemmas.} Fix $j \ge 0$ and write $k = k_j$, $u = u_j \in W_k$.
+
+\begin{itemize}
+\item \emph{Even level $k + 1$ for all $0 \le i < q_{k+1}$:} If $i_0(j) \le i < q_{k+1}$, then $x + i \pi(\alpha) = \pi(u + (i - i_0(j)) \alpha) \in F_{k+1}^{\circ}$ since $u \in B_{k+1}^{\circ}$. If $0 \le i < i_0(j)$, writing $r' = q_{k+1} + i - i_0(j) \in [0, q_{k+1})$ and using $q_{k+1} \alpha \equiv +\beta_{k+1} \pmod{1}$ gives $x + i \pi(\alpha) = \pi((u - \beta_{k+1}) + r' \alpha) \in F_{k+1}^{\circ}$ since $u - \beta_{k+1} \in B_{k+1}^{\circ}$.
+\item \emph{Odd level $k$ for small indices $0 \le i < q_k$:} Here $s = i_0(j) - i$ satisfies $(4^{k+1} + 3) q_k < s \le (4^{k+1} + 5) q_k$ by (48). Writing $d = \lfloor (s - 1)/q_k \rfloor + 1$ and $r = q_k - 1 - ((s - 1) \bmod q_k) \in [0, q_k)$ yields $d q_k = s + r$ and $d \in \{4^{k+1} + 4, 4^{k+1} + 5\}$. Since $k$ is odd, $q_k \alpha \equiv -\beta_k \pmod{1}$, so $x + i \pi(\alpha) = \pi(u - s \alpha) = \pi((u + d \beta_k) + r \alpha)$. Because $u \in (-\beta_k, 0)$ and $d \in \{4^{k+1} + 4, 4^{k+1} + 5\}$, the offset $u + d \beta_k$ lies in $((4^{k+1} + 3) \beta_k, (4^{k+1} + 5) \beta_k) \subset [\ell_k + \beta_k, h_k - \beta_k] = B_k^{\circ}$ (as $\ell_k + \beta_k = \beta_{k+1} + (4^{k+1} + 2) \beta_k < (4^{k+1} + 3) \beta_k$ and $(4^{k+1} + 5) \beta_k < (a_k - 2) \beta_k < h_k - \beta_k$). Hence $x + i \pi(\alpha) \in F_k^{\circ}$.
+\item \emph{All higher scales $m \ge k_j + 1$ for all $0 \le i < q_{k_j + 1}$:} First evaluate at $i = i_0(j)$: every $m \ge k_j + 2$ has the form $k_\ell$ or $k_\ell + 1$ for some $\ell \ge j + 1$, and $i_0(j) < q_{k_j + 1} \le q_{k_\ell} < q_{k_\ell + 1}$, so the two preceding items imply $y_j = x + i_0(j) \pi(\alpha) \in F_m^{\circ}$ for \emph{every} $m \ge k_j + 1$. Now take any $0 \le i < q_{k_j + 1}$ and any $m \ge k_j + 2$ (the case $m = k_j + 1$ is already done). Both $y_j \in F_m^{\circ}$ and $y_j \in F_{m-1}^{\circ} \subseteq F_{m-1}$ hold (as $m - 1 \ge k_j + 1$). If $i \ge i_0(j)$, then $i - i_0(j) < q_{k_j + 1} \le q_{m-1} \le 4^m q_{m-1}$, so Lemma~4.1(a) gives $x + i \pi(\alpha) = y_j + (i - i_0(j)) \pi(\alpha) \in F_m^{\circ}$; if $i < i_0(j)$, then $i_0(j) - i < q_{k_j + 1} \le q_{m-1}$, so Lemma~4.2(a) gives $x + i \pi(\alpha) = y_j - (i_0(j) - i) \pi(\alpha) \in F_m^{\circ}$.
+\end{itemize}
+
+\emph{Step 3: Scale-$k_j$ hole and thick phases.} Define $S_j = (4^{k_j + 1} + 1) q_{k_j}$, $t_{1, j} = i_0(j) - S_j$ (so $t_{1, j} + S_j = i_0(j)$ and $3 q_{k_j} < t_{1, j} \le 4 q_{k_j}$), and $t_{2, j} = i_0(j) + 3 q_{k_j}$.
+
+\begin{itemize}
+\item For $i \in [t_{1, j}, i_0(j))$, let $s = i_0(j) - i \in [1, S_j]$, and write $d q_k = s + r$ with $0 \le r < q_k$ and $1 \le d \le 4^{k+1} + 1$. Again $x + i \pi(\alpha) = \pi((u + d \beta_k) + r \alpha)$. Since $u \in (-\beta_k, 0)$ and $1 \le d \le 4^{k+1} + 1$, we have $0 < u + d \beta_k < (4^{k+1} + 1) \beta_k < \ell_k$, so Lemma~3.3 yields $x + i \pi(\alpha) \in H_k$, while Step 2 gives $x + i \pi(\alpha) \in F_m^{\circ}$ for all $m \ge k + 1$.
+\item For $i \in [t_{2, j}, (a_k - 1) q_k)$, let $s = i - i_0(j) \in [3 q_k, (a_k - 4^{k+1} - 5) q_k)$ and write $s = d q_k + r$ with $0 \le r < q_k$ and $3 \le d \le a_k - 4^{k+1} - 6$. Set $(r', e) = (r - q_{k-1}, d)$ if $r \ge q_{k-1}$ and $(r', e) = (r + q_k - q_{k-1}, d - 1)$ if $r < q_{k-1}$. Then $0 \le r' < q_k$ and $2 \le e \le a_k - 4^{k+1} - 6$. Using $q_k \alpha \equiv -\beta_k$ and $q_{k-1} \alpha \equiv +\beta_{k-1} \pmod{1}$ gives $x + i \pi(\alpha) = \pi((\beta_{k-1} + u - e \beta_k) + r' \alpha)$. Since $u \in (-\beta_k, 0)$ and $\beta_{k-1} = a_k \beta_k + \beta_{k+1}$, the offset $w = \beta_{k-1} + u - e \beta_k$ satisfies $w < \beta_{k-1} - 2 \beta_k = h_k - \beta_k$ and $w > \beta_{k+1} + (4^{k+1} + 5) \beta_k > \ell_k + \beta_k$, so $w \in B_k^{\circ}$ and $x + i \pi(\alpha) \in F_k^{\circ}$. Together with Step 2 (as $i < (a_k - 1) q_k < q_{k+1}$), this gives $x + i \pi(\alpha) \in F_m^{\circ}$ for all $m \ge k$.
+\end{itemize}
+
+\emph{Step 4: Choice of $M_j$ and asymptotic proportions.} Set $M_j = 8^{k_j + 1} q_{k_j}$ when $\lambda = 1$, and $M_j = \lceil S_j / (1 - \lambda) \rceil$ when $\lambda \in (0, 1)$. For $\lambda = 1$ and $k = k_j \ge 3$, $t_{2, j} \le (4^{k+1} + 8) q_k \le 8^{k+1} q_k = M_j \le (a_k - 1) q_k$, and $S_j / M_j = (4^{k+1} + 1) / 8^{k+1} \to 0 = 1 - \lambda$. For $\lambda \in (0, 1)$, the choice $k > B_{\mathrm{need}}$ ensures $4^{k+1} > \max(9 / \lambda, 4 / (1 - \lambda) + 4)$, from which $(4^{k+1} + 8)(1 - \lambda) < 4^{k+1} + 1$ (giving $t_{2, j} \le M_j$) and $S_j / (1 - \lambda) + 1 < (16^{k+1} - 1) q_k \le (a_k - 1) q_k$ (giving $M_j \le (a_k - 1) q_k$), while $1 - \lambda - q_k / M_j \le S_j / M_j \le 1 - \lambda$. In both cases $M_j < q_{k_j + 1} \le q_{k_{j+1}} < t_{2, j+1} \le M_{j+1}$ (so $M_j$ is strictly increasing), $q_{k_j} / M_j \le 4^{-k_j} \to 0$, $t_{1, j} / M_j \le 4 q_{k_j} / M_j \to 0$, $(t_{2, j} - i_0(j)) / M_j = 3 q_{k_j} / M_j \to 0$, and $(M_j - t_{2, j}) / M_j = 1 - t_{1, j}/M_j - S_j/M_j - (t_{2, j} - i_0(j))/M_j \to \lambda$.
+\end{proof}
+
+We package the resulting Birkhoff-average computation into a reusable two-phase limit lemma.
+
+\begin{lemma}[Two-phase Birkhoff-average convergence]
+Suppose $C \subseteq \mathbb{T}$, $x \in \mathbb{T}$, $(k_j)$ is strictly increasing with $k_j \ge 1$, and $M_j \ge 1$, $t_{1, j} + S_j \le t_{2, j} \le M_j$ satisfy $t_{1, j} / M_j \to 0$, $S_j / M_j \to 1 - \lambda$, $(t_{2, j} - (t_{1, j} + S_j)) / M_j \to 0$, $(M_j - t_{2, j}) / M_j \to \lambda$, and $q_{k_j} / M_j \to 0$. Suppose $(U_{1, j}, E_{1, j})$ and $(U_{2, j}, E_{2, j})$ have $\mu(E_{1, j}) \to \mu_1$, $\mu(E_{2, j}) \to \mu_2$, uniform $q_{k_j}$-block discrepancies at most $36 q_{k_j - 1}$ in the sense of (36), and along the two phases:
+
+\begin{itemize}
+\item \emph{for every $i \in [t_{1, j}, t_{1, j} + S_j)$, $x + i \pi(\alpha) \in U_{1, j} \Rightarrow x + i \pi(\alpha) \in C \Rightarrow x + i \pi(\alpha) \in E_{1, j}$;}
+\item \emph{for every $i \in [t_{2, j}, M_j)$, $x + i \pi(\alpha) \in U_{2, j} \Rightarrow x + i \pi(\alpha) \in C \Rightarrow x + i \pi(\alpha) \in E_{2, j}$.}
+\end{itemize}
+
+Then $\lim_{j \to \infty} A_{M_j}(\alpha, C; x) = (1 - \lambda) \mu_1 + \lambda \mu_2$.
+\end{lemma}
+
+\begin{proof}
+Decompose $\sum_{i=0}^{M_j - 1} \mathbf{1}_C(x + i \pi(\alpha))$ into the four disjoint index blocks $[0, t_{1, j})$, $[t_{1, j}, t_{1, j} + S_j)$, $[t_{1, j} + S_j, t_{2, j})$, and $[t_{2, j}, M_j)$. The first and third blocks carry values in $[0, 1]$ and contribute at most $(t_{1, j} + t_{2, j} - (t_{1, j} + S_j)) / M_j \to 0$. On the second block (started at $x' = x + t_{1, j} \pi(\alpha)$ of length $S_j$), sandwiching $\mathbf{1}_C$ between $\mathbf{1}_{U_{1, j}}$ and $\mathbf{1}_{E_{1, j}}$ and applying Lemma~2.3(b) with $q = q_{k_j}$ and $E = 36 q_{k_j - 1}$ bounds $|\frac{1}{M_j} \sum_{i \in [t_{1, j}, t_{1, j} + S_j)} \mathbf{1}_C(x + i \pi(\alpha)) - \frac{S_j}{M_j} \mu(E_{1, j})|$ by $\frac{S_j}{M_j} \cdot 36 q_{k_j - 1} / q_{k_j} + q_{k_j} / M_j \le 36 / a_{k_j - 1} + q_{k_j} / M_j \to 0$. The identical estimate on the fourth block of length $M_j - t_{2, j}$ bounds its normalized deviation from $\frac{M_j - t_{2, j}}{M_j} \mu(E_{2, j})$ by $36 / a_{k_j - 1} + q_{k_j} / M_j \to 0$. Passing to the limit as $j \to \infty$ gives $(1 - \lambda) \mu_1 + \lambda \mu_2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~1.4]
+Let $D = C^{\mathrm{int}}(a, k_0) = \mathrm{core}(R^{\mathrm{int}}_{k_0})$. We already proved in Section~5.1 (Step 1) that $D$ is a fat Cantor set with $1 - 1/(6 \cdot 4^{k_0 - 1}) < \mu(D) < 1$. By Proposition~1.1(a), $0 \in \mathcal{B}_\alpha(D)$ and $\mathcal{B}_\alpha(D) \subseteq [0, \mu(D)]$. Conversely, fix any $y \in [0, \mu(D)]$. If $y = 0$, then $y \in \mathcal{B}_\alpha(D)$ already. Otherwise $0 < y \le \mu(D)$, so $\lambda = y / \mu(D)$ satisfies $0 < \lambda \le 1$. Apply Theorem~5.1 with $K_0 = k_0$ and $\lambda$ to obtain $x$ and $(k_j, M_j, t_{1, j}, S_j, t_{2, j})$. Set $E_{1, j} = U_{1, j} = \emptyset$ and $E_{2, j} = \bigcap_{m=k_0}^{k_j - 1} F_m$, with $U_{2, j} \subseteq E_{2, j}$ supplied by Lemma~4.3. By continuity of $\mu$ from above along $E_{2, j} \downarrow R^{\mathrm{int}}_{k_0}$, we have $\mu(E_{2, j}) \to \mu(R^{\mathrm{int}}_{k_0}) = \mu(D)$. On the hole phase $i \in [t_{1, j}, t_{1, j} + S_j)$, Theorem~5.1(a) gives $x + i \pi(\alpha) \in H_{k_j}$ with $k_j > k_0$, so $x + i \pi(\alpha) \notin R^{\mathrm{int}}_{k_0}$ and hence $x + i \pi(\alpha) \notin D$. On the thick phase $i \in [t_{2, j}, M_j)$, clearly $x + i \pi(\alpha) \in D \subseteq R^{\mathrm{int}}_{k_0} \subseteq E_{2, j}$; conversely, if $x + i \pi(\alpha) \in U_{2, j}$, then Theorem~5.1(b) supplies $x + i \pi(\alpha) \in F_m^{\circ}$ for all $m \ge k_j$, and every $z \in U_{2, j}$ satisfying $z \in F_m$ for all $m \ge k_j$ also satisfies $z \in F_m$ for all $k_0 \le m < k_j$ (as $U_{2, j} \subseteq E_{2, j}$), hence lies in $R^{\mathrm{int}}_{k_0}$, so Proposition~3.8(d) yields $x + i \pi(\alpha) \in D$. Lemma~5.2 therefore gives $\lim_{j \to \infty} A_{M_j}(\alpha, D; x) = (1 - \lambda) \cdot 0 + \lambda \mu(D) = y$. Since $M_j \ge 1$ is strictly increasing, $t_j = M_j - 1$ is strictly increasing with $t_j + 1 = M_j$, proving $y \in \mathcal{B}_\alpha(D)$ and hence $\mathcal{B}_\alpha(D) = [0, \mu(D)]$.
+\end{proof}
+
+\subsection{Proof of Theorem~1.5: the gapped finite-count spectrum hierarchy}
+
+\begin{proof}[Proof of Theorem~1.5]
+For every $s \in \mathbb{N}$, define the raw finite-count set $R^{\mathrm{cnt}}_s = \{z \in \mathbb{T} : \forall N \in \mathbb{N}, \, \sum_{k=1}^{N} \mathbf{1}_{H_k}(z) \le s\}$, so $C_s = C^{\mathrm{cnt}}(a, s) = \mathrm{core}(R^{\mathrm{cnt}}_s)$. Note that $R^{\mathrm{cnt}}_0 = R^{\mathrm{int}}_1$ and $R^{\mathrm{cnt}}_0 \subseteq R^{\mathrm{cnt}}_1 \subseteq \ldots$ is increasing.
+
+\emph{Step 1: Fat Cantor structure and strict measure monotonicity for all $s \ge 0$.} Each $R^{\mathrm{cnt}}_s$ is closed (if $\sum_{k=1}^{N} \mathbf{1}_{H_k}(z) \ge s + 1$, the intersection of those open $H_k$ with $z \in H_k$ is an open neighborhood missing $R^{\mathrm{cnt}}_s$), satisfies $\mu(R^{\mathrm{cnt}}_s) \ge \mu(R^{\mathrm{cnt}}_0) > 1 - 1/6 = 5/6$ by (40) at $k_0 = 1$, and by Lemma~3.4(b) with $s$ iterated holes has both $\mathrm{int}(R^{\mathrm{cnt}}_s) = \emptyset$ and $\mu(R^{\mathrm{cnt}}_s) < 1$. Hence Lemma~2.1 shows that every $C_s$ ($s \ge 0$) is a fat Cantor set with $\mu(C_s) = \mu(R^{\mathrm{cnt}}_s) \in (5/6, 1)$.
+
+To prove strict monotonicity $\mu(C_s) < \mu(C_{s+1})$ for every $s \ge 0$, apply Lemma~3.4(b) at $k = 1$, $c = 0$, $L = 1$ (since $3 \beta_0 < 3/16 < 1$) to obtain an open interval $I = (u, u + 3 \beta_{1+s})$ with $\pi(I) \subseteq \bigcap_{k=1}^{s+1} H_k$. Set $M = s + 2$; since $|I| = 3 \beta_{M-1} \in [\frac{1}{2} \beta_{M-1}, \frac{1}{2}]$, Lemma~3.6(b) guarantees that $S = \pi(I) \setminus \bigcup_{k=s+2}^{\infty} H_k$ has $\mu(S) > 0$. Every $z \in S$ belongs to the exact $(s + 1)$-element collection of holes $\{H_1, \ldots, H_{s+1}\}$ and to no other $H_k$, so $S \subseteq R^{\mathrm{cnt}}_{s+1} \setminus R^{\mathrm{cnt}}_s$ and $\mu(C_{s+1}) \ge \mu(C_s) + \mu(S) > \mu(C_s)$. In particular, for every $r \ge 3$, (12) holds.
+
+\emph{Step 2: Lower inclusion $\{0\} \cup [\mu(C_{r-1}), \mu(C_r)] \subseteq \mathcal{B}_\alpha(C_r)$.} Fix $r \ge 3$. Proposition~1.1(a) gives $0 \in \mathcal{B}_\alpha(C_r)$. Take any $y \in [\mu(C_{r-1}), \mu(C_r)]$, and write $y = (1 - \lambda) \mu(C_{r-1}) + \lambda \mu(C_r)$ with $\lambda = (y - \mu(C_{r-1})) / (\mu(C_r) - \mu(C_{r-1})) \in [0, 1]$. For any strictly increasing scale sequence $(k_j)$ with $k_j \ge 1$ and any $s \in \mathbb{N}$, define $E_s(k_j) = \{z \in \mathbb{T} : \sum_{m=1}^{k_j - 1} \mathbf{1}_{H_m}(z) \le s\}$ and let $U_s(k_j) \subseteq E_s(k_j)$ be its open core from Lemma~4.3; since $E_s(k_j) \downarrow R^{\mathrm{cnt}}_s$, we have $\mu(E_s(k_j)) \to \mu(C_s)$.
+
+If $\lambda \in (0, 1]$, apply Theorem~5.1 with $K_0 = 1$ and $\lambda$. On the hole phase $i \in [t_{1, j}, t_{1, j} + S_j)$, $z_0 = x + i \pi(\alpha)$ lies in $H_{k_j}$ and in $F_m^{\circ}$ for all $m \ge k_j + 1$: hence $z_0 \in C_r \subseteq R^{\mathrm{cnt}}_r$ forces $\sum_{m=1}^{k_j - 1} \mathbf{1}_{H_m}(z_0) \le r - 1$ (since $z_0 \in H_{k_j}$ consumes one unit), so $z_0 \in E_{r-1}(k_j)$; conversely, if $z_0 \in U_{r-1}(k_j)$, then $U_{r-1}(k_j) \cap H_{k_j}$ is an open neighborhood of $z_0$ on which points in $\bigcap_{m \ge k_j + 1} F_m$ have total hole count at most $(r - 1) + 1 + 0 = r$, so Proposition~3.8(d) gives $z_0 \in C_r$. On the thick phase $i \in [t_{2, j}, M_j)$, $z_0$ lies in $F_m^{\circ}$ for all $m \ge k_j$: thus $z_0 \in C_r \Rightarrow z_0 \in E_r(k_j)$, and $z_0 \in U_r(k_j) \Rightarrow z_0 \in C_r$ by Proposition~3.8(d). Lemma~5.2 yields $\lim_{j \to \infty} A_{M_j}(\alpha, C_r; x) = (1 - \lambda) \mu(C_{r-1}) + \lambda \mu(C_r) = y$, so $y \in \mathcal{B}_\alpha(C_r)$.
+
+If $\lambda = 0$ (that is, $y = \mu(C_{r-1})$), apply Theorem~5.1 with $K_0 = 1$ and the auxiliary parameter $\lambda' = 1/2$, and truncate each observation length to the end of the hole phase by setting $M_j^{(0)} = t_{1, j} + S_j$ (with empty thick phase $t_{2, j}^{(0)} = M_j^{(0)}$). Since $S_j / M_j \to 1/2$ and $t_{1, j} / M_j \to 0$, we have $M_j^{(0)} / M_j \to 1/2$, hence $t_{1, j} / M_j^{(0)} \to 0$, $S_j / M_j^{(0)} \to 1$, $q_{k_j} / M_j^{(0)} \to 0$, and $M_j^{(0)} \to \infty$. Passing to a strictly increasing subsequence $M_{\sigma(j)}^{(0)}$ and applying Lemma~5.2 with $(U_{r-1}, E_{r-1})$ on the hole phase gives $\lim_{j \to \infty} A_{M_{\sigma(j)}^{(0)}}(\alpha, C_r; x) = \mu(C_{r-1})$, so $\mu(C_{r-1}) \in \mathcal{B}_\alpha(C_r)$.
+
+\emph{Step 3: Upper inclusion $\mathcal{B}_\alpha(C_r) \subseteq \{0\} \cup [\mu(C_{r-3}), \mu(C_r)]$.} Take any $y \in \mathcal{B}_\alpha(C_r)$, witnessed by $x \in \mathbb{T}$ and strictly increasing $(t_j)_{j \ge 0}$ with $A_{t_j + 1}(\alpha, C_r; x) \to y$. By Proposition~1.1(a), $y \le \mu(C_r)$. We distinguish two cases according to whether $x$ belongs to the finite-hit set $\mathcal{F}$ of (41).
+
+\begin{itemize}
+\item \emph{Case 1: $x \notin \mathcal{F}$.} Fix any step $i \in \mathbb{N}$ and choose $M_0 \ge 2$ with $i < q_{M_0 - 1}$. Using the infinite set $\{m \ge M_0 : x \in H_m\}$, inductively select $r + 1$ indices $M_0 \le m_0 < m_1 < \ldots < m_r$ with $m_{\ell + 1} \ge m_\ell + 2$ and $x \in H_{m_\ell}$. For each $0 \le \ell \le r$, since $i < q_{M_0 - 1} \le q_{m_\ell - 1}$, Lemma~4.2(b) applied to $x = (x + i \pi(\alpha)) - i \pi(\alpha) \in H_{m_\ell}$ yields $p_\ell \in \{m_\ell - 1, m_\ell\}$ with $x + i \pi(\alpha) \in H_{p_\ell}$. Because $m_{\ell + 1} \ge m_\ell + 2$, the sets $\{m_\ell - 1, m_\ell\}$ are pairwise disjoint, so $x + i \pi(\alpha)$ lies in at least $r + 1$ distinct holes $H_{p_0}, \ldots, H_{p_r}$ and hence outside $R^{\mathrm{cnt}}_r \supseteq C_r$. Thus $A_{t_j + 1}(\alpha, C_r; x) = 0$ for all $j$, forcing $y = 0$.
+\item \emph{Case 2: $x \in \mathcal{F}$.} Choose $K_0 \ge 1$ such that $x \notin H_m$ for all $m \ge K_0$. Fix any $\varepsilon > 0$. Since $\mu(E_{r-3}(K)) \downarrow \mu(C_{r-3})$ as $K \to \infty$, we have in fact $\mu(E_{r-3}(K)) \ge \mu(C_{r-3}) > \mu(C_{r-3}) - \varepsilon / 2$ for every $K \ge 1$. Set $K = \max(K_0, \lceil 144 / \varepsilon \rceil + 2)$. For every $j$ with $t_j \ge 4^{K+1} q_K$, let $M = t_j + 1$ and choose $k \ge K$ satisfying (38). Let $U_{r-3}(k) \subseteq E_{r-3}(k)$ be supplied by Lemma~4.3. Take any $0 \le i < M$ with $z_0 = x + i \pi(\alpha) \in U_{r-3}(k)$. For every $m \ge k + 2$, we have $i < M < 4^{k+2} q_{k+1} \le 4^m q_{m-1}$, while $m - 1 \ge k + 1 > K \ge K_0$ implies $x \notin H_m$ and $x \notin H_{m-1}$, so Lemma~4.1(b) forces $z_0 \notin H_m$. The prefix $1 \le m < k$ contains at most $r - 3$ holes (as $z_0 \in E_{r-3}(k)$), and the two transition scales $\{k, k + 1\}$ contribute at most $2$ holes. Hence $\sum_{m=1}^{N} \mathbf{1}_{H_m}(z_0) \le (r - 3) + 2 + 0 = r - 1$ for every $N \in \mathbb{N}$. Because $r \ge 3$ implies $r \ge 1$, Proposition~3.8(c) places $z_0 \in C_r$. Applying Lemma~2.3(b) gives
+\end{itemize}
+\begin{equation*}
+A_M(\alpha, C_r; x) \ge A_M(\alpha, U_{r-3}(k); x) \ge \mu(C_{r-3}) - \frac{30}{a_{k-1}} - \frac{1}{4^{k+1}} > \mu(C_{r-3}) - \varepsilon.
+\end{equation*}
+
+Letting $j \to \infty$ and then $\varepsilon \downarrow 0$ yields $y \ge \mu(C_{r-3})$, so $y \in [\mu(C_{r-3}), \mu(C_r)]$.
+
+Finally, $\mu(C_{r-1}) \in \mathcal{B}_\alpha(C_r)$ with $0 < 5/6 < \mu(C_{r-1}) < \mu(C_r)$ shows $\mathcal{B}_\alpha(C_r) \neq \{0, \mu(C_r)\}$, while $1/2 \in [0, \mu(C_r)] \setminus \mathcal{B}_\alpha(C_r)$ (as $0 < 1/2 < 5/6 < \mu(C_{r-3})$) shows $\mathcal{B}_\alpha(C_r) \neq [0, \mu(C_r)]$.
+\end{proof}
+
+\subsection{Proofs of Theorem~1.6 and Corollary~1.7}
+
+\begin{proof}[Proof of Theorem~1.6 and Corollary~1.7]
+Set $a_n = 16^{n+1}$ for all $n \in \mathbb{N}$, which satisfies (4) identically, and let $\alpha = \alpha_a$. Proposition~1.2 guarantees that $\alpha$ is irrational. Given any $\varepsilon > 0$, set $k_0 = \lceil 1 / \varepsilon \rceil + 2 \ge 2$. Since $4^{k_0 - 1} \ge 2^{k_0 - 1} > k_0 - 1 = \lceil 1 / \varepsilon \rceil + 1 > 1 / \varepsilon$, we have
+\begin{equation*}
+\frac{1}{6 \cdot 4^{k_0}} < \frac{1}{6 \cdot 4^{k_0 - 1}} < \varepsilon.
+\end{equation*}
+
+Taking $C_1 = C^{\mathrm{harm}}(a, k_0)$ in Theorem~1.3 and $C_2 = C^{\mathrm{int}}(a, k_0)$ in Theorem~1.4 yields fat Cantor sets of measure strictly greater than $1 - \varepsilon$ satisfying $\mathcal{B}_\alpha(C_1) = \{0, \mu(C_1)\}$ and $\mathcal{B}_\alpha(C_2) = [0, \mu(C_2)]$, proving Theorem~1.6. Evaluating the same pair at $k_0 = 1$ proves both existential clauses of Corollary~1.7 (with $\mu(C_1) > 23/24$ and $\mu(C_2) > 5/6$).
+\end{proof}
+
+\section{Canonical Witness Numerics, Open Problem, and Formalization}
+
+\subsection{Quantitative scale invariants for the canonical witness \texorpdfstring{$a_n = 16^{n+1}$}{a(n) = 16(n+1)}}
+
+For the canonical rapid sequence $a_n = 16^{n+1}$ ($a_0 = 16$, $a_1 = 256$, $a_2 = 4096$, $a_3 = 65536$, $a_4 = 1048576$, $a_5 = 16777216$), the initial convergents of $\alpha_a = [0; 16, 256, 4096, 65536, \ldots]$ are
+\begin{equation}
+\frac{p_1}{q_1} = \frac{1}{16}, \quad \frac{p_2}{q_2} = \frac{256}{4097}, \quad \frac{p_3}{q_3} = \frac{1048577}{16781328}, \quad \frac{p_4}{q_4} = \frac{68719542528}{1099781115905}, \tag{49}
+\end{equation}
+
+yielding $\alpha_a = 0.06248474494986332423$ (rounded to twenty decimal places). From the exact identity (27), Table~1 displays the convergent errors $\beta_k$ (rounded to eleven significant digits), the exact hole measures $\mu(H_k)$ (rounded to twelve significant digits), and the rigorous upper bounds $(4^{k+1} + 4)/a_k$ and $1/(2 \cdot 4^k)$ from Lemma~3.2 for scales $k = 1, \ldots, 6$.
+
+\begin{table}[htbp]
+\centering
+\caption{Scale invariants for the canonical rapid witness $a_n = 16^{n+1}$ ($k = 1, \ldots, 6$).}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$k$ & $a_k = 16^{k+1}$ & $\beta_k$ & $\mu(H_k)$ & $(4^{k+1}+4)/a_k$ & $1/(2\cdot 4^k)$ \\
+\midrule
+$1$ & $256$ & $2.4408080219 \times 10^{-4}$ & $7.05403052726 \times 10^{-2}$ & $7.812500 \times 10^{-2}$ & $1.250000 \times 10^{-1}$ \\
+$2$ & $4096$ & $5.9590039374 \times 10^{-8}$ & $1.61142229928 \times 10^{-2}$ & $1.660156 \times 10^{-2}$ & $3.125000 \times 10^{-2}$ \\
+$3$ & $65536$ & $9.0927184103 \times 10^{-13}$ & $3.93677130324 \times 10^{-3}$ & $3.967285 \times 10^{-3}$ & $7.812500 \times 10^{-3}$ \\
+$4$ & $1048576$ & $8.6714920142 \times 10^{-19}$ & $9.78469863227 \times 10^{-4}$ & $9.803772 \times 10^{-4}$ & $1.953125 \times 10^{-3}$ \\
+$5$ & $16777216$ & $5.1686120118 \times 10^{-26}$ & $2.44259834347 \times 10^{-4}$ & $2.443790 \times 10^{-4}$ & $4.882813 \times 10^{-4}$ \\
+$6$ & $268435456$ & $1.9254580184 \times 10^{-34}$ & $6.10426068308 \times 10^{-5}$ & $6.105006 \times 10^{-5}$ & $1.220703 \times 10^{-4}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~2 compares the full convergent tail sums $\Sigma_{k_0} = \sum_{k=k_0}^{\infty} \mu(H_k)$ and resulting union-bound measure floors $1 - \Sigma_{k_0} \le \mu(C^{\mathrm{int}}(a, k_0))$ (and $1 - \Sigma_{k_0 + 1} \le \mu(C^{\mathrm{harm}}(a, k_0))$) against the closed-form lower bound $1 - 1/(6 \cdot 4^{k_0 - 1})$ of Theorem~1.4 (and Theorem~1.3 at $k_0 - 1$), rounded to twelve decimal places. In particular, the explicit Corollary~1.7 witnesses at $k_0 = 1$ satisfy $\mu(C^{\mathrm{int}}(a, 1)) > 0.908104582578 > 5/6$ and $\mu(C^{\mathrm{harm}}(a, 1)) \ge \mu(C^{\mathrm{int}}(a, 2)) > 0.978644887850 > 23/24$.
+
+\begin{table}[htbp]
+\centering
+\caption{Full tail hole measures $\Sigma_{k_0} = \sum_{k=k_0}^{\infty} \mu(H_k)$ and union-bound floors for $a_n = 16^{n+1}$.}
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$k_0$ & $\sum_{k=k_0}^{\infty} \mu(H_k)$ & $1 - \sum_{k=k_0}^{\infty} \mu(H_k)$ & $1 - 1/(6\cdot 4^{k_0-1})$ \\
+\midrule
+$1$ & $0.091895417422$ & $0.908104582578$ & $0.833333333333$ \\
+$2$ & $0.021355112149$ & $0.978644887851$ & $0.958333333333$ \\
+$3$ & $0.005240889156$ & $0.994759110844$ & $0.989583333333$ \\
+$4$ & $0.001304117853$ & $0.998695882147$ & $0.997395833333$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Open problem for arbitrary irrational rotations}
+
+\begin{remark}[Rotation dependence and Diophantine angles]
+Theorem~1.3 and Proposition~1.2 show that the set of irrational angles $\alpha \in (0, 1)$ admitting a fat Cantor set $C \subseteq \mathbb{T}$ with $\mathcal{B}_\alpha(C) = \{0, \mu(C)\}$ has the cardinality of the continuum (and, by adding integers and exploiting $a_n \ge 16^{n+1}$, is readily made dense in $\mathbb{R}/\mathbb{Z}$ by varying a finite prefix of partial quotients). Our construction uses unbounded partial quotients $a_k$ to combine a vanishing relative hole measure $\mu(H_k) \asymp L_k / a_k$ (needed for $\sum_k \mu(H_k) < \infty$) with a diverging relative hole run length $L_k = 4^{k+1} \to \infty$ (needed so that $L_k q_k \gg q_k$ traps transitions across adjacent scales). Replacing $4^{k+1}$ by any slowly diverging sequence $L_k \to \infty$ with $\sum_k L_k / a_k < \infty$ immediately relaxes (4) to arbitrary sequences satisfying $\sum_k L_k / a_k < \infty$, but when $\alpha$ has bounded partial quotients (such as the golden ratio $\alpha = (\sqrt{5} - 1)/2$), consecutive convergent scales satisfy $q_{k+1} \asymp q_k$ and any single-scale hole of run length $L_k q_k$ must wrap across multiple levels of the Ostrowski expansion simultaneously. Determining whether every irrational rotation $R_\alpha$ admits a fat Cantor set $C \subseteq \mathbb{T}$ with $\mathcal{B}_\alpha(C) = \{0, \mu(C)\}$---for instance by grouping sparse blocks of convergent scales or via a harmonic-threshold adaptation of Bratteli--Vershik extensions \cite{r3}---remains open.
+\end{remark}
+
+\subsection{Formalization inventory}
+
+Every definition, auxiliary lemma, and theorem presented in this paper has been formally verified in the Lean proof assistant over Mathlib in the companion module \texttt{Mathoverflow355860}, with zero unproved assumptions and relying exclusively on the standard foundational axioms (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}). The complete public interface is catalogued in strictly ascending source order below:
+
+\begin{itemize}
+\item \leandecl{FatCantor} (\texttt{L47}), \leandecl{birkhoffAvg} (\texttt{L52}), \leandecl{spectrum} (\texttt{L60}), and \leandecl{essCore} (\texttt{L67}): fat Cantor sets on \texttt{UnitAddCircle}, Birkhoff averages (1), Birkhoff spectra (2), and the measure support core (10).
+\item \leandecl{IsRapidQuotients} (\texttt{L72}), \leandecl{convNum} (\texttt{L77}), \leandecl{convDen} (\texttt{L84}), \leandecl{rapidAngle} (\texttt{L91}), and \leandecl{convErr} (\texttt{L96}): rapid partial-quotient sequences (4), convergent recurrences (5), limit rotation angle $\alpha_a$, and unsigned convergent errors (6).
+\item \leandecl{baseThickInterval} (\texttt{L102}), \leandecl{thickSet} (\texttt{L113}), \leandecl{holeSet} (\texttt{L119}), together with the Cantor families \leandecl{harmonicCantor} (\texttt{L125}), \leandecl{intervalCantor} (\texttt{L132}), and the finite-count sets \leandecl{countingCantor} (\texttt{L137}): signed base intervals $B_k$, compact thick sets $F_k$, open holes $H_k$ in (8)--(9), and the three fat Cantor families (11).
+\item \leandecl{birkhoffSpectrum\_\allowbreak{}universal\_\allowbreak{}bounds} (\texttt{L7782}), together with \leandecl{twoPoint\_\allowbreak{}spectrum\_\allowbreak{}iff\_\allowbreak{}pointwise\_\allowbreak{}dichotomy} (\texttt{L7796}): Proposition~1.1(a)--(b).
+\item \leandecl{rapidAngle\_\allowbreak{}irrational\_\allowbreak{}and\_\allowbreak{}injective} (\texttt{L7825}): Proposition~1.2.
+\item \leandecl{twoPoint\_\allowbreak{}spectrum\_\allowbreak{}harmonicCantor} (\texttt{L7842}): Theorem~1.3(a)--(d).
+\item \leandecl{fullInterval\_\allowbreak{}spectrum\_\allowbreak{}intervalCantor} (\texttt{L7949}): Theorem~1.4.
+\item \leandecl{gapped\_\allowbreak{}intermediate\_\allowbreak{}spectrum\_\allowbreak{}countingCantor} (\texttt{L7965}): Theorem~1.5.
+\item \leandecl{simultaneous\_\allowbreak{}extremal\_\allowbreak{}spectra\_\allowbreak{}near\_\allowbreak{}full\_\allowbreak{}measure} (\texttt{L8015}) and \leandecl{mathoverflow\_\allowbreak{}355860} (\texttt{L8051}): Theorem~1.6 and Corollary~1.7, resolving both questions of \cite{r7} and the open two-point endpoint problem of \cite{r3}.
+\end{itemize}
+
+\begin{thebibliography}{99}
+
+\bibitem{r1} Michael Baake, Tobias J\"ager, and Daniel Lenz, \emph{Toeplitz flows and model sets}, Bull.\ Lond.\ Math.\ Soc.\ \textbf{48} (2016), no.~4, 691--698. \url{https://doi.org/10.1112/blms/bdw033}
+
+\bibitem{r2} George D. Birkhoff, \emph{Proof of the ergodic theorem}, Proc.\ Natl.\ Acad.\ Sci.\ U.S.A.\ \textbf{17} (1931), no.~12, 656--660. \url{https://doi.org/10.1073/pnas.17.12.656}
+
+\bibitem{r3} Gabriel Fuhrmann, \emph{Birkhoff spectra of symbolic almost one-to-one extensions}, Adv.\ Math.\ \textbf{505} (2026), art.~111321 (preprint arXiv:2512.13309v1, 2025). \url{https://doi.org/10.1016/j.aim.2026.111321}
+
+\bibitem{r4} Gabriel Fuhrmann, Eli Glasner, Tobias J\"ager, and Christian Oertel, \emph{Irregular model sets and tame dynamics}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{374} (2021), no.~5, 3703--3734. \url{https://doi.org/10.1090/tran/8349}
+
+\bibitem{r5} Stanis\l{}aw Kasjan, Gerhard Keller, and Mariusz Lema\'nczyk, \emph{Dynamics of $\mathcal{B}$-free sets: a view through the window}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2019} (2019), no.~9, 2690--2734. \url{https://doi.org/10.1093/imrn/rnx196}
+
+\bibitem{r6} Alexander S. Kechris, \emph{Classical Descriptive Set Theory}, Graduate Texts in Mathematics, vol.~156, Springer-Verlag, New York, 1995. \url{https://doi.org/10.1007/978-1-4612-4190-4}
+
+\bibitem{r7} Dominik Kwietniak, \emph{Possible Birkhoff spectra for irrational rotations}, MathOverflow question 355860, March 27, 2020. \url{https://mathoverflow.net/questions/355860}
+
+\bibitem{r8} Alexander Ostrowski, \emph{Bemerkungen zur Theorie der Diophantischen Approximationen}, Abh.\ Math.\ Sem.\ Univ.\ Hamburg \textbf{1} (1922), no.~1, 77--98. \url{https://doi.org/10.1007/BF02940581}
+
+\bibitem{r9} John C. Oxtoby, \emph{Ergodic sets}, Bull.\ Amer.\ Math.\ Soc.\ \textbf{58} (1952), no.~2, 116--136. \url{https://doi.org/10.1090/S0002-9904-1952-09580-X}
+
+\bibitem{r10} Noel B. Slater, \emph{Gaps and steps for the sequence $n\theta \bmod 1$}, Proc.\ Cambridge Philos.\ Soc.\ \textbf{63} (1967), no.~4, 1115--1123. \url{https://doi.org/10.1017/S0305004100042195}
+
+\bibitem{r11} Hermann Weyl, \emph{\"Uber die Gleichverteilung von Zahlen mod.\ Eins}, Math.\ Ann.\ \textbf{77} (1916), no.~3, 313--352. \url{https://doi.org/10.1007/BF01475864}
+
+\end{thebibliography}
+
+\end{document}

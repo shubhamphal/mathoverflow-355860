@@ -1,0 +1,181 @@
+version: "v0.4"
+
+project:
+  name: mathoverflow-355860
+  description: >-
+    Lean 4 formalization establishing extremal and gapped Birkhoff spectra of
+    fat Cantor sets on the unit circle under irrational rotations, resolving
+    MathOverflow question 355860 (Dominik Kwietniak, March 27, 2020) and the
+    open two-point endpoint spectrum problem recorded by Gabriel Fuhrmann
+    (Adv. Math. 505, 2026, art. 111321; arXiv:2512.13309v1, Section 1.1):
+    constructs a continuum family of rapid-convergent irrational rotations
+    admitting explicit fat Cantor sets of measure arbitrarily close to 1 with
+    exact two-point spectrum {0, mu(C)} (via harmonic scale-hole weights
+    thresholded at sqrt 2 and global pointwise 0-or-mu(C) Birkhoff dichotomy),
+    full-interval spectrum [0, mu(C)] (at zero threshold), and gapped
+    intermediate spectra containing an isolated 0 together with a positive
+    subinterval below mu(C) (at all finite count thresholds r >= 3).
+  authors:
+    - Shubham Milind Phal
+    - Gemini (Google DeepMind)
+  license: Apache-2.0
+  responsible_maintainers:
+    - Shubham Milind Phal
+
+classification:
+  arxiv:
+    - math.DS
+    - math.NT
+  msc2020:
+    - "11K50"
+    - "28A05"
+    - "37A05"
+    - "37B20"
+
+sources:
+  - type: forum
+    title: "Possible Birkhoff spectra for irrational rotations"
+    authors:
+      - Dominik Kwietniak
+    location: "https://mathoverflow.net/questions/355860"
+    relationship: background
+    note: >-
+      MathOverflow question 355860 (asked March 27, 2020) asking whether fat
+      Cantor sets on the unit circle under irrational rotations can realize
+      the minimal two-point Birkhoff spectrum {0, mu(C)} and the full interval
+      [0, mu(C)]. Full-interval realization for every irrational rotation was
+      previously proved by Gabriel Fuhrmann (Adv. Math. 505, 2026, art. 111321;
+      arXiv:2512.13309v1, Corollary C), while two-point realization {0, mu(C)}
+      remained open (and remains open for bounded-type rotations; Remark 6.1).
+    license: CC-BY-SA-4.0
+    author_endorsement: not-contacted
+  - type: original-proof
+    title: "Extremal and Gapped Birkhoff Spectra of Fat Cantor Sets for Irrational Rotations"
+    authors:
+      - Shubham Milind Phal
+      - Gemini (Google DeepMind)
+    location: "paper/mathoverflow_355860.pdf"
+    relationship: other
+    note: >-
+      Self-contained 27-page companion paper bundled at
+      paper/mathoverflow_355860.tex and paper/mathoverflow_355860.pdf with
+      exact line-anchored correspondence to all 15 public definitions and 8
+      exported theorems of Mathoverflow355860.lean.
+    license: Apache-2.0
+    author_endorsement: participated
+
+status:
+  scope: complete
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models:
+        - Gemini
+      framework: Google DeepMind multi-agent proving harness
+      tool_setup: >-
+        Gemini multi-agent system performing proof construction, Lean 4
+        formalization against Mathlib, kernel and axiom verification,
+        comparator checking, and AMS paper preparation.
+
+fidelity:
+  divergences: ""
+
+review:
+  status: self-assessed
+  reviewers:
+    - Shubham Milind Phal
+  notes: >-
+    Verified with zero sorry declarations, strict Mathlib standard linter
+    cleanliness, standard Lean axioms only (propext, Classical.choice,
+    Quot.sound), and independent comparator verification of all 8 exported
+    theorems against Challenge.lean.
+
+alignment:
+  namespace: Mathoverflow355860
+  entrypoints:
+    - Mathoverflow355860.lean
+    - Challenge.lean
+    - Solution.lean
+  definitions:
+    - lean: Mathoverflow355860.FatCantor
+      source: "paper/mathoverflow_355860.pdf (Section 1.1; Section 6.3)"
+      note: "Mathoverflow355860.lean:L47. Fat Cantor set on UnitAddCircle homeomorphic to Cantor space (Nat -> Bool) with positive Haar measure."
+    - lean: Mathoverflow355860.birkhoffAvg
+      source: "paper/mathoverflow_355860.pdf (Section 1.1, eq. (1))"
+      note: "Mathoverflow355860.lean:L52. Finite-time Birkhoff average A_n(alpha, C; x) of the indicator of C under rotation by alpha."
+    - lean: Mathoverflow355860.spectrum
+      source: "paper/mathoverflow_355860.pdf (Section 1.1, eq. (2))"
+      note: "Mathoverflow355860.lean:L60. Birkhoff spectrum B_alpha(C) of subsequential limits of visiting frequencies over all starting points and strictly increasing times."
+    - lean: Mathoverflow355860.essCore
+      source: "paper/mathoverflow_355860.pdf (Section 1.2, eq. (10); Section 2.1, Lemma 2.1)"
+      note: "Mathoverflow355860.lean:L67. Measure support core consisting of points whose every open ball intersects S in positive Haar measure."
+    - lean: Mathoverflow355860.IsRapidQuotients
+      source: "paper/mathoverflow_355860.pdf (Section 1.2, eq. (4))"
+      note: "Mathoverflow355860.lean:L72. Rapid partial-quotient sequence predicate a_n >= 16^(n + 1) for all n >= 0."
+    - lean: Mathoverflow355860.convNum
+      source: "paper/mathoverflow_355860.pdf (Section 1.2, eq. (5))"
+      note: "Mathoverflow355860.lean:L77. Continued-fraction convergent numerator recurrence p_0 = 0, p_1 = 1, p_{n+2} = a_{n+1} p_{n+1} + p_n."
+    - lean: Mathoverflow355860.convDen
+      source: "paper/mathoverflow_355860.pdf (Section 1.2, eq. (5))"
+      note: "Mathoverflow355860.lean:L84. Continued-fraction convergent denominator recurrence q_0 = 1, q_1 = a_0, q_{n+2} = a_{n+1} q_{n+1} + q_n."
+    - lean: Mathoverflow355860.rapidAngle
+      source: "paper/mathoverflow_355860.pdf (Section 1.2, Proposition 1.2)"
+      note: "Mathoverflow355860.lean:L91. Irrational rotation angle alpha_a defined as the limit of convergents p_n(a) / q_n(a)."
+    - lean: Mathoverflow355860.convErr
+      source: "paper/mathoverflow_355860.pdf (Section 1.2, eq. (6))"
+      note: "Mathoverflow355860.lean:L96. Unsigned convergent approximation error beta_n = (-1)^n (q_n alpha_a - p_n)."
+    - lean: Mathoverflow355860.baseThickInterval
+      source: "paper/mathoverflow_355860.pdf (Section 1.2, eq. (8))"
+      note: "Mathoverflow355860.lean:L102. Alternating-sign compact base interval B_k of length (a_k - 4^(k+1) - 2) beta_k at scale k."
+    - lean: Mathoverflow355860.thickSet
+      source: "paper/mathoverflow_355860.pdf (Section 1.2, eq. (9))"
+      note: "Mathoverflow355860.lean:L113. Scale-k compact thick set F_k formed by q_k disjoint rotated copies of baseThickInterval a k."
+    - lean: Mathoverflow355860.holeSet
+      source: "paper/mathoverflow_355860.pdf (Section 1.2, eq. (9))"
+      note: "Mathoverflow355860.lean:L119. Scale-k open complement hole set H_k = (thickSet a k)^c on UnitAddCircle."
+    - lean: Mathoverflow355860.harmonicCantor
+      source: "paper/mathoverflow_355860.pdf (Section 1.2, eq. (11), Theorem 1.3)"
+      note: "Mathoverflow355860.lean:L125. Harmonic-weighted fat Cantor set defined as the measure support core of points with sum_{k >= k_0} (1/k) 1_{H_k} <= sqrt 2."
+    - lean: Mathoverflow355860.intervalCantor
+      source: "paper/mathoverflow_355860.pdf (Section 1.2, eq. (11), Theorem 1.4)"
+      note: "Mathoverflow355860.lean:L132. Zero-threshold fat Cantor set defined as the measure support core of the intersection of thickSet a k over k >= k_0."
+    - lean: Mathoverflow355860.countingCantor
+      source: "paper/mathoverflow_355860.pdf (Section 1.2, eq. (11), Theorem 1.5)"
+      note: "Mathoverflow355860.lean:L137. Finite-count fat Cantor set defined as the measure support core of points belonging to at most r open holes H_k (k >= 1)."
+  statements:
+    - lean: Mathoverflow355860.birkhoffSpectrum_universal_bounds
+      type: proposition
+      source: "paper/mathoverflow_355860.pdf (Section 1.2, Proposition 1.1(a); Section 2.2)"
+      note: "Mathoverflow355860.lean:L7782. Universal bounds {0, mu(C)} subseteq B_alpha(C) subseteq [0, mu(C)] for closed nowhere-dense C under irrational alpha."
+    - lean: Mathoverflow355860.twoPoint_spectrum_iff_pointwise_dichotomy
+      type: proposition
+      source: "paper/mathoverflow_355860.pdf (Section 1.2, Proposition 1.1(b); Section 2.2)"
+      note: "Mathoverflow355860.lean:L7796. Equivalence between two-point spectrum {0, mu(C)} and global pointwise convergence of Birkhoff averages to 0 or mu(C)."
+    - lean: Mathoverflow355860.rapidAngle_irrational_and_injective
+      type: proposition
+      source: "paper/mathoverflow_355860.pdf (Section 1.2, Proposition 1.2; Section 3.1)"
+      note: "Mathoverflow355860.lean:L7825. Irrationality, interval bounds in (0, 1/16), convergent-error positivity and conservation, and injectivity of a |-> alpha_a."
+    - lean: Mathoverflow355860.twoPoint_spectrum_harmonicCantor
+      type: theorem
+      source: "paper/mathoverflow_355860.pdf (Section 1.2, Theorem 1.3; Section 5.1)"
+      note: "Mathoverflow355860.lean:L7842. Exact two-point Birkhoff spectrum {0, mu(C)}, near-full measure, pointwise dichotomy, and dense zero/full basins for harmonicCantor."
+    - lean: Mathoverflow355860.fullInterval_spectrum_intervalCantor
+      type: theorem
+      source: "paper/mathoverflow_355860.pdf (Section 1.2, Theorem 1.4; Section 5.2)"
+      note: "Mathoverflow355860.lean:L7949. Full-interval Birkhoff spectrum [0, mu(C)] and near-full measure > 1 - 1/(6 * 4^(k_0 - 1)) for intervalCantor."
+    - lean: Mathoverflow355860.gapped_intermediate_spectrum_countingCantor
+      type: theorem
+      source: "paper/mathoverflow_355860.pdf (Section 1.2, Theorem 1.5; Section 5.3)"
+      note: "Mathoverflow355860.lean:L7965. Two-sided gapped intermediate Birkhoff spectrum inclusions for countingCantor across all finite thresholds r >= 3."
+    - lean: Mathoverflow355860.simultaneous_extremal_spectra_near_full_measure
+      type: theorem
+      source: "paper/mathoverflow_355860.pdf (Section 1.2, Theorem 1.6; Section 5.4)"
+      note: "Mathoverflow355860.lean:L8015. Continuum family of irrational angles simultaneously admitting {0, mu} and [0, mu] fat Cantor sets of measure > 1 - epsilon."
+    - lean: Mathoverflow355860.mathoverflow_355860
+      type: corollary
+      source: "paper/mathoverflow_355860.pdf (Section 1.2, Corollary 1.7; Section 5.4)"
+      note: "Mathoverflow355860.lean:L8051. Affirmative resolution of both extremal existence questions of MathOverflow 355860 for fat Cantor sets under irrational rotations."
